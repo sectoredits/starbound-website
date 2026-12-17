@@ -22,7 +22,7 @@ const nav = [
       {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
       <a href={site.links.shop} target="_blank" rel="noopener">Shop</a>
       {showNewsletter
-        ? <a class="btn btn-sm" href="/newsletter">Get the newsletter</a>
+        ? <a class="btn btn-sm" href="/newsletter" data-open-newsletter>Get Mission Updates</a>
         : <a class="btn btn-sm" href="/join">Become a member</a>}
     </nav>
   </div>

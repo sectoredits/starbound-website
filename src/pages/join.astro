@@ -76,7 +76,7 @@ import site from '../data/site.json';
       <div class="btn-row">
         <a class="btn btn-youtube" href="https://www.youtube.com/@StarboundHFY?sub_confirmation=1" target="_blank" rel="noopener"><Icon name="youtube" />Subscribe for free</a>
         <a class="btn btn-white" href={m.patreon.url} target="_blank" rel="noopener"><Icon name="patreon" />Join Patreon for free</a>
-        {site.newsletter.formAction && <a class="btn btn-ghost" href="/newsletter">Get the newsletter</a>}
+        {site.newsletter.formAction && <a class="btn btn-ghost" href="/newsletter" data-open-newsletter>Get Mission Updates</a>}
       </div>
       {m.patreon.freeNote && <p class="source-note">{m.patreon.freeNote}</p>}
       <p><a class="link-arrow" href="/faq">Membership questions</a></p>

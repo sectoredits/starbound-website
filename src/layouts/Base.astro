@@ -5,6 +5,7 @@ import '@fontsource-variable/fraunces/wght-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import NewsletterModal from '../components/NewsletterModal.astro';
 import site from '../data/site.json';
 
 const { title, description = site.description, schema = [] } = Astro.props;
@@ -62,5 +63,6 @@ const blocks = [org, website, ...schema];
     <Header />
     <main><slot /></main>
     <Footer />
+    <NewsletterModal />
   </body>
 </html>

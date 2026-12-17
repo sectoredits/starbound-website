@@ -268,3 +268,17 @@ details.faq p { padding: 0 22px 22px; color: var(--muted); max-width: 70ch; }
 .signup input { flex: 1 1 240px; min-width: 0; font: inherit; font-weight: 600; color: var(--white); background: var(--space); border: 3px solid var(--line-strong); border-radius: 999px; padding: 14px 22px; }
 .signup input::placeholder { color: #6f7ba3; }
 .signup input:focus { outline: none; border-color: var(--sky); }
+.signup[hidden] { display: none; }
+.signup-msg { margin: 0; font-weight: 700; }
+.signup-msg:empty { display: none; }
+.signup-msg.ok { color: var(--land); font-size: 1.1rem; }
+.signup-msg.bad { color: #ff8a8a; }
+
+/* Newsletter popup */
+.modal { width: min(580px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; padding: clamp(24px, 5vw, 40px); color: var(--white); background: var(--space-2); border: 3px solid var(--space); border-radius: var(--radius); box-shadow: 0 0 0 3px var(--sky), 0 12px 0 3px var(--sea); }
+.modal::backdrop { background: rgba(8, 11, 24, 0.78); backdrop-filter: blur(4px); }
+.modal h2 { font-size: clamp(1.5rem, 4.6vw, 2.1rem); padding-right: 40px; }
+.modal p { color: var(--muted); }
+.modal .signup-msg.ok { color: var(--land); }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--space); color: var(--white); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.modal-close:hover { border-color: var(--sky); color: var(--sky); }

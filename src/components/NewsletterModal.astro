@@ -1,0 +1,81 @@
+---
+// Newsletter signup popup, opened by any link with data-open-newsletter.
+// Without JavaScript those links simply go to /newsletter.
+import site from '../data/site.json';
+const n = site.newsletter;
+const show = Boolean(n.formAction) || import.meta.env.PUBLIC_SHOW_NEWSLETTER === '1';
+---
+{show && (
+  <dialog class="modal" id="mission-updates" aria-labelledby="mission-updates-title">
+    <button class="modal-close" type="button" aria-label="Close" data-close-newsletter>&times;</button>
+    <div class="stack" style="gap:18px">
+      <span class="eyebrow">Newsletter</span>
+      <h2 id="mission-updates-title">Get mission <span class="accent">updates</span></h2>
+      <p>{n.pitch}</p>
+      <ul class="ticks">{n.perks.map((p) => <li>{p}</li>)}</ul>
+      <form class="signup" action={n.formAction || '#'} method="post" target="_blank">
+        <label class="sr-only" for="modal-email">Email address</label>
+        <input id="modal-email" type="email" name={n.emailField} placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn" type="submit">Sign me up</button>
+      </form>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+      <p class="source-note">No spam. Unsubscribe with one click.</p>
+    </div>
+  </dialog>
+)}
+<script is:inline>
+  (function () {
+    // Open the popup instead of leaving the page.
+    var d = document.getElementById('mission-updates');
+    if (d && d.showModal) {
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-open-newsletter]') : null;
+        if (t) {
+          e.preventDefault();
+          var nav = document.getElementById('site-nav');
+          if (nav) nav.classList.remove('open');
+          d.showModal();
+          var i = d.querySelector('input');
+          if (i) i.focus();
+          return;
+        }
+        if (e.target === d || (e.target.closest && e.target.closest('[data-close-newsletter]'))) d.close();
+      });
+    }
+    // Send signups in the background so people stay on the page.
+    var forms = document.querySelectorAll('form.signup');
+    Array.prototype.forEach.call(forms, function (f) {
+      f.addEventListener('submit', function (e) {
+        if (!window.fetch || !window.FormData) return;
+        e.preventDefault();
+        var btn = f.querySelector('button');
+        var msg = f.parentNode.querySelector('.signup-msg');
+        var label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.status === 'success') {
+              f.hidden = true;
+              msg.className = 'signup-msg ok';
+              msg.textContent = 'Welcome aboard. Check your inbox and confirm your email to finish signing up.';
+            } else if (data.status === 'quarantined' && data.url) {
+              window.location.href = data.url;
+            } else {
+              btn.disabled = false;
+              btn.textContent = label;
+              msg.className = 'signup-msg bad';
+              msg.textContent = 'That email address does not look right. Please check it and try again.';
+            }
+          })
+          .catch(function () {
+            // If the background request is blocked, fall back to the normal form post.
+            btn.disabled = false;
+            btn.textContent = label;
+            f.submit();
+          });
+      });
+    });
+  })();
+</script>
