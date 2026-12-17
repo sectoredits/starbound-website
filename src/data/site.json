@@ -23,8 +23,8 @@
   },
   "latestUploadsPlaylist": "UUNTwYiVJ6YZoXjV6Wh3Iykw",
   "newsletter": {
-    "_readme": "The signup form only appears on the live site once formAction is set. formAction is the provider's form URL and emailField is the name that provider expects for the email input.",
-    "formAction": "",
+    "_readme": "Signup posts to the Kit form 'Newsletter site' (id 8248531). The form only appears when formAction is set. emailField is the input name Kit expects.",
+    "formAction": "https://app.kit.com/forms/8248531/subscriptions",
     "emailField": "email_address",
     "heading": "Get the Starbound newsletter",
     "pitch": "One email with the best of Starbound, straight from the crew. Free, and you can leave any time.",
