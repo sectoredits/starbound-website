@@ -34,7 +34,7 @@ Do this in the first week of January, April, July and October, or when Ben asks.
 2. From Overview copy views, watch time (hours), subscribers gained and total subscribers. From the Content tab copy "Avg. view duration" and store it in seconds as `avgViewDurationSeconds` (the sponsors page shows the highest of the three channels). From the Audience tab copy the monthly audience. From the public channel page copy lifetime views and video count.
 3. From the main channel's Audience tab copy age, gender, top geographies, device type, watch behaviour (new, casual, regular), watch time from subscribers and the TV co-view rate.
 4. Update `src/data/stats.json`: the numbers, `period.start`, `period.end`, `updated` and `audience.source`.
-5. Update `showcase` in `stats.json` (proof points for the sponsorship packages): series and film view counts from the public YouTube pages, average percentage viewed from Studio's Advanced mode, and intro retention from the Content tab.
+5. Update `showcase` in `stats.json` (proof points for the sponsorship packages): series and film view counts from the public YouTube pages, the most-watched full-length story (Studio Advanced mode, lifetime, sorted by views; minutes watched is views times average view duration), average percentage viewed, and intro retention from the Content tab.
 6. Update `spotifyRating` in `site.json` with the star rating and number of ratings shown on the Spotify show page.
 7. Build, commit and push. Totals and percentages on the pages are calculated from this file.
 

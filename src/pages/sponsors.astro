@@ -27,7 +27,6 @@ const viewMinutes = Math.floor(net.bestViewDurationSeconds / 60);
 const sc = stats.showcase;
 const tv = a.devices.find((d) => d.label === 'TV').pct;
 const male = a.gender.find((g) => g.label === 'Male').pct;
-const periodText = `${fmtDate(stats.period.start)} to ${fmtDate(stats.period.end)}`;
 const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Sponsoring Starbound HFY')}`;
 ---
 <Base title="Sponsor Starbound HFY" description={`Sponsor Starbound HFY: ${compact(net.periodViews)} views and ${compact(net.periodWatchMinutes)} minutes of watch time in the last 90 days, ${compact(net.subscribers)} subscribers, and host-read integrations by human narrators. Contact ${site.emails.sponsors}.`}>
@@ -49,7 +48,7 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
   <section id="numbers" class="band">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">{stats.period.label}: {periodText}</span>
+        <span class="eyebrow">Our numbers</span>
         <h2>The network in <span class="accent">numbers</span></h2>
       </div>
       <div class="cols-3 kpi-grid">
@@ -151,7 +150,7 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
           <span class="package-tag">Package 2 · Sponsor a story</span>
           <h3>The sponsored story</h3>
           <p>Sponsor a single story, written around your product from the first line. The crew runs on your coffee, your gadget saves the mission, your name is the running joke on the bridge. One complete standalone story where your brand is part of the world.</p>
-          <div class="proof"><div class="num">{Math.floor(sc.avgPercentViewed)}%</div><p>of every story is watched on average, about {viewMinutes} minutes of a {sc.typicalStoryMinutes} minute story. Our strongest stories hold more than half, so viewers catch every mention and Easter egg.</p></div>
+          <div class="proof"><div class="num">{compact(sc.topStory.views)}</div><p>views on our most-watched story, adding up to more than {compact(sc.topStory.minutesWatched)} minutes of listening. Our top stories hold the average viewer for more than half their runtime, so people catch every mention and Easter egg.</p></div>
           <ul class="ticks">
             <li>One full story, 30 to 50 minutes, built around your brand</li>
             <li>Several natural mentions instead of one ad break</li>
