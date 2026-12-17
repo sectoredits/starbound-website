@@ -32,8 +32,10 @@ const mailFor = (r) => `mailto:${site.emails.careers}?subject=${encodeURICompone
               <div><h4>What you will do</h4><ul>{r.youWill.map((x) => <li>{x}</li>)}</ul></div>
               <div><h4>What you bring</h4><ul>{r.youHave.map((x) => <li>{x}</li>)}</ul></div>
             </div>
-            <div><h4>How to apply</h4><p>{r.apply} Email <a href={mailFor(r)}>{site.emails.careers}</a>.</p></div>
-            <div><a class="btn" href={mailFor(r)}>Apply for this role</a></div>
+            <div><h4>How to apply</h4><p>{r.apply} {!r.applyUrl && <>Email <a href={mailFor(r)}>{site.emails.careers}</a>.</>}</p></div>
+            <div>{r.applyUrl
+              ? <a class="btn" href={r.applyUrl} target="_blank" rel="noopener">Apply for this role</a>
+              : <a class="btn" href={mailFor(r)}>Apply for this role</a>}</div>
           </article>
         ))}
       </div>
@@ -41,6 +43,15 @@ const mailFor = (r) => `mailto:${site.emails.careers}?subject=${encodeURICompone
   </section>
 
   <section class="band">
+    <div class="wrap stack" style="gap:20px;align-items:flex-start">
+      <span class="eyebrow">Not looking for a job?</span>
+      <h2>Submit a <span class="accent">story</span></h2>
+      <p class="lede">Fans can send us an original HFY story of 6,000 to 8,000 words. If we love it, our narrators will perform it on the channel with full credit to you.</p>
+      <a class="btn" href={site.links.submitStory} target="_blank" rel="noopener">Submit a story</a>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap stack" style="gap:20px;align-items:flex-start">
       <span class="eyebrow">Something else?</span>
       <h2>Open <span class="accent">applications</span></h2>

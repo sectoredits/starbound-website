@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Stars from '../components/Stars.astro';
 import Icon from '../components/Icon.astro';
 import team from '../data/team.json';
+import site from '../data/site.json';
 const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
 const totalStories = team.narrators.reduce((a, n) => a + (n.stories || 0), 0);
 ---
@@ -71,7 +72,7 @@ const totalStories = team.narrators.reduce((a, n) => a + (n.stories || 0), 0);
       <span class="eyebrow">Join the crew</span>
       <h2>Want to write or <span class="accent">narrate?</span></h2>
       <p class="lede">We are always glad to hear from fiction writers and narrators.</p>
-      <a class="btn" href="/careers">See open roles</a>
+      <div class="btn-row"><a class="btn" href="/careers">See open roles</a><a class="btn btn-ghost" href={site.links.submitStory} target="_blank" rel="noopener">Submit a story</a></div>
     </div>
   </section>
 </Base>

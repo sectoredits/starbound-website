@@ -1,5 +1,5 @@
 {
-  "_readme": "Open roles shown on /careers. Set open to false to hide a role without deleting it.",
+  "_readme": "Open roles shown on /careers. Set open to false to hide a role without deleting it. If applyUrl is set the Apply button opens that form, otherwise it opens an email.",
   "roles": [
     {
       "slug": "story-writer",
@@ -19,7 +19,8 @@
         "Fiction samples you can share",
         "Your own words. We do not accept AI-written stories"
       ],
-      "apply": "Send two or three fiction samples and a short note about your favourite HFY story."
+      "apply": "Fill in our writer application form.",
+      "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfefWyLXeKTvoiIIcfL1ogUcDHeN4nOtOnBcWQsfC4oyST3AQ/viewform"
     },
     {
       "slug": "narrator",
