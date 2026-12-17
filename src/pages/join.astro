@@ -75,7 +75,7 @@ import site from '../data/site.json';
       <p class="lede">Subscribing on YouTube and joining our Patreon as a free member both cost nothing and still help. So does sharing a story with someone who would love it.</p>
       <div class="btn-row">
         <a class="btn btn-youtube" href="https://www.youtube.com/@StarboundHFY?sub_confirmation=1" target="_blank" rel="noopener"><Icon name="youtube" />Subscribe for free</a>
-        <a class="btn btn-white" href={m.patreon.url} target="_blank" rel="noopener"><Icon name="patreon" />Join Patreon for free</a>
+        <a class="btn btn-white" href={site.links.patreon} target="_blank" rel="noopener"><Icon name="patreon" />Join Patreon for free</a>
         {site.newsletter.formAction && <a class="btn btn-ghost" href="/newsletter" data-open-newsletter>Get Mission Updates</a>}
       </div>
       {m.patreon.freeNote && <p class="source-note">{m.patreon.freeNote}</p>}
