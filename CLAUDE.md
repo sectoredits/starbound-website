@@ -12,7 +12,7 @@ Almost every change is a JSON edit in `src/data/`:
 - `stats.json`: all numbers shown on the home, channels and sponsors pages.
 - `channels.json`: channel names, blurbs, join links and the badge on each card (`badge` text, `badgeStyle` of `live` or `new`).
 - `team.json`: narrators (name, playlist, optional `photo` and `line`) and writers. Narrators are ordered most popular first, by views on their playlist. The home page shows the first six.
-- `series.json`: original series cards.
+- `series.json`: original series cards. Each `cover` is a square image in `public/img/series/`.
 - `jobs.json`: careers page roles. Set `open` to false to hide a role.
 - `membership.json`: join page copy, perks and prices.
 - `faq.json`: FAQ groups and answers.

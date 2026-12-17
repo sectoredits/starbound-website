@@ -114,7 +114,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
       <div class="grid grid-4">
         {seriesData.series.map((s) => (
           <a class="card series-card" href={s.url} target="_blank" rel="noopener">
-            <div class="thumb"><img src={`https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.remove()" /></div>
+            <div class="thumb"><img src={s.cover || `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`} alt={`${s.title} cover art`} loading="lazy" width="475" height="475" onerror="this.remove()" /></div>
             <div class="body"><h3>{s.title}</h3><span class="muted">{s.meta}</span></div>
           </a>
         ))}

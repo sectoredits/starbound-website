@@ -168,7 +168,7 @@ a.card:hover { border-color: var(--sky); transform: translateY(-3px); }
 
 /* Series */
 .series-card { padding: 0; overflow: hidden; gap: 0; }
-.series-card .thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--space-3), var(--sea)); position: relative; overflow: hidden; }
+.series-card .thumb { aspect-ratio: 1 / 1; background: linear-gradient(135deg, var(--space-3), var(--sea)); position: relative; overflow: hidden; }
 .series-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .series-card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; }
 .series-card h3 { font-size: 1rem; }

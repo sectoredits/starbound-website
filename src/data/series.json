@@ -1,9 +1,40 @@
 {
   "series": [
-    { "title": "Frairen & Rimiki", "meta": "2 seasons, 33 episodes", "videoId": "fuTpRbe1yFw", "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTrOIawddQz-vSh3CVVu3Wj" },
-    { "title": "Sunspire Academy", "meta": "10 episodes", "videoId": "M16z64DZXzg", "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTcpDC90wFCzKUQDiEodRFY" },
-    { "title": "Xeno Zappers", "meta": "9 episodes", "videoId": "7NeOUoeMxyA", "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VSPTeoGgqTvmxFOqxjTL9c0" },
-    { "title": "The Lead Dealer", "meta": "8 episodes", "videoId": "RbTqgjyN94Y", "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VSyocfwPRcVpRUxtVOftr74" },
-    { "title": "Planet Dirt", "meta": "5 episodes", "videoId": "K6dUCBAHobQ", "url": "https://www.youtube.com/playlist?list=PLIUGufJt-TQI" }
-  ]
+    {
+      "title": "Frairen & Rimiki",
+      "meta": "2 seasons, 33 episodes",
+      "videoId": "fuTpRbe1yFw",
+      "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTrOIawddQz-vSh3CVVu3Wj",
+      "cover": "/img/series/frairen-and-rimiki.jpg"
+    },
+    {
+      "title": "Sunspire Academy",
+      "meta": "10 episodes",
+      "videoId": "M16z64DZXzg",
+      "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTcpDC90wFCzKUQDiEodRFY",
+      "cover": "/img/series/sunspire-academy.jpg"
+    },
+    {
+      "title": "Xeno Zappers",
+      "meta": "9 episodes",
+      "videoId": "7NeOUoeMxyA",
+      "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VSPTeoGgqTvmxFOqxjTL9c0",
+      "cover": "/img/series/xeno-zappers.jpg"
+    },
+    {
+      "title": "The Lead Dealer",
+      "meta": "8 episodes",
+      "videoId": "RbTqgjyN94Y",
+      "url": "https://www.youtube.com/playlist?list=PLgwu8kmth1VSyocfwPRcVpRUxtVOftr74",
+      "cover": "/img/series/the-lead-dealer.jpg"
+    },
+    {
+      "title": "Planet Dirt",
+      "meta": "5 episodes",
+      "videoId": "K6dUCBAHobQ",
+      "url": "https://www.youtube.com/playlist?list=PLIUGufJt-TQI",
+      "cover": "/img/series/planet-dirt.jpg"
+    }
+  ],
+  "_readme": "Original series cards. cover is the square podcast cover saved in public/img/series (taken from youtube.com/@StarboundHFY/podcasts). If cover is empty the card falls back to the YouTube thumbnail of videoId."
 }
