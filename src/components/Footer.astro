@@ -1,18 +1,20 @@
 ---
 import site from '../data/site.json';
+import Platforms from './Platforms.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="stack">
-        <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="44" height="44" loading="lazy" /><span>Starbound<small>HFY</small></span></a>
+        <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="44" height="44" loading="lazy" /><span>Starbound</span></a>
         <p class="muted" style="max-width:34ch">A storytelling network on YouTube. Original stories written and voiced by real people.</p>
+        <Platforms size="sm" />
       </div>
       <div>
         <h4>Watch and listen</h4>
         <ul>
-          <li><a href={site.links.youtube} target="_blank" rel="noopener">Starbound HFY on YouTube</a></li>
+          <li><a href={site.links.youtube} target="_blank" rel="noopener">Starbound HFY</a></li>
           <li><a href={site.links.youtube2} target="_blank" rel="noopener">Starbound HFY 2</a></li>
           <li><a href={site.links.youtubeTales} target="_blank" rel="noopener">Starbound Tales</a></li>
           <li><a href={site.links.spotify} target="_blank" rel="noopener">Spotify</a></li>

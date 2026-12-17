@@ -2,7 +2,7 @@
 export function compact(n) {
   if (n >= 1e6) {
     const v = Math.floor(n / 1e5) / 10;
-    return (v >= 10 ? Math.floor(v) : v) + 'M';
+    return (v >= 100 ? Math.floor(v) : v) + 'M';
   }
   if (n >= 1e4) return Math.floor(n / 1e3) + 'K';
   if (n >= 1e3) return Math.floor(n / 1e2) / 10 + 'K';
@@ -26,8 +26,14 @@ export function networkTotals(stats) {
     videos: sum('videos'),
     periodViews: views,
     periodWatchHours: hours,
+    periodWatchMinutes: hours * 60,
     periodSubscribersGained: sum('periodSubscribersGained'),
     monthlyAudience: sum('monthlyAudience'),
-    avgViewMinutes: Math.round((hours * 60) / views),
+    // Best average view duration of any channel, as reported by YouTube Analytics.
+    bestViewDurationSeconds: Math.max(...list.map((c) => c.avgViewDurationSeconds || 0)),
   };
+}
+// 1313 seconds becomes "21:53".
+export function clock(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }

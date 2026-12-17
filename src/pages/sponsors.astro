@@ -6,7 +6,7 @@ import Bars from '../components/Bars.astro';
 import site from '../data/site.json';
 import stats from '../data/stats.json';
 import channels from '../data/channels.json';
-import { compact, full, fmtDate, networkTotals } from '../lib/format.js';
+import { compact, full, fmtDate, networkTotals, clock } from '../lib/format.js';
 
 const net = networkTotals(stats);
 const a = stats.audience;
@@ -16,12 +16,20 @@ const coreAge = pct(a.age, core);
 const english = ['United States', 'United Kingdom', 'Canada', 'Australia'];
 const englishPct = pct(a.geography, english);
 const regular = a.viewerTypes.find((v) => v.label === 'Regular viewers').pct;
+const newViewers = a.viewerTypes.find((v) => v.label === 'New viewers').pct;
+// Returning viewers are everyone YouTube does not class as new (regular plus casual).
+const returningPct = Math.floor(100 - newViewers);
+const main = channels[0];
+const mainStats = stats.channels[main.id];
+const returningViewers = Math.floor((mainStats.monthlyAudience * (100 - newViewers)) / 100);
+const bestChannel = channels.find((c) => stats.channels[c.id].avgViewDurationSeconds === net.bestViewDurationSeconds) || main;
+const viewMinutes = Math.floor(net.bestViewDurationSeconds / 60);
 const tv = a.devices.find((d) => d.label === 'TV').pct;
 const male = a.gender.find((g) => g.label === 'Male').pct;
 const periodText = `${fmtDate(stats.period.start)} to ${fmtDate(stats.period.end)}`;
 const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Sponsoring Starbound HFY')}`;
 ---
-<Base title="Sponsor Starbound HFY" description={`Sponsor Starbound HFY: ${compact(net.periodViews)} views and ${compact(net.periodWatchHours)} hours of watch time in the last 90 days, ${compact(net.subscribers)} subscribers, and host-read integrations by human narrators. Contact ${site.emails.sponsors}.`}>
+<Base title="Sponsor Starbound HFY" description={`Sponsor Starbound HFY: ${compact(net.periodViews)} views and ${compact(net.periodWatchMinutes)} minutes of watch time in the last 90 days, ${compact(net.subscribers)} subscribers, and host-read integrations by human narrators. Contact ${site.emails.sponsors}.`}>
   <section class="page-hero deck-hero">
     <Stars />
     <div class="wrap stack">
@@ -43,13 +51,16 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
       </div>
       <div class="cols-3 kpi-grid">
         <div class="kpi kpi-hero"><div class="num">{compact(net.periodViews)}</div><div class="num-label">views in the last 90 days</div></div>
-        <div class="kpi kpi-hero"><div class="num">{compact(net.periodWatchHours)}</div><div class="num-label">hours watched in the last 90 days</div></div>
-        <div class="kpi kpi-hero"><div class="num">{net.avgViewMinutes}<small>min</small></div><div class="num-label">average time spent per view</div></div>
+        <div class="kpi kpi-hero"><div class="num">{compact(net.periodWatchMinutes)}</div><div class="num-label">minutes watched in the last 90 days</div></div>
+        <div class="kpi kpi-hero"><div class="num">{clock(net.bestViewDurationSeconds)}</div><div class="num-label">average view duration on {bestChannel.name}</div></div>
+        <div class="kpi"><div class="num">{compact(mainStats.monthlyAudience)}</div><div class="num-label">people watch {main.name} every month</div></div>
+        <div class="kpi"><div class="num">{compact(returningViewers)}</div><div class="num-label">of them are returning viewers ({returningPct}%)</div></div>
+        <div class="kpi"><div class="num">{Math.floor(a.watchTimeFromSubscribersPct)}%</div><div class="num-label">of watch time comes from subscribers</div></div>
         <div class="kpi"><div class="num">{compact(net.subscribers)}</div><div class="num-label">subscribers across the network</div></div>
         <div class="kpi"><div class="num">{compact(net.lifetimeViews)}</div><div class="num-label">lifetime views</div></div>
         <div class="kpi"><div class="num">{compact(net.videos)}+</div><div class="num-label">stories and episodes published</div></div>
       </div>
-      <p class="source-note" style="margin-top:22px">Source: YouTube Analytics for all Starbound channels combined. Figures are refreshed every quarter. Last updated {fmtDate(stats.updated)}.</p>
+      <p class="source-note" style="margin-top:22px">Source: YouTube Analytics. Views, minutes watched, subscribers and stories are for all Starbound channels combined. Monthly and returning viewers are for {main.name}. Figures are refreshed every quarter. Last updated {fmtDate(stats.updated)}.</p>
     </div>
   </section>
 
@@ -60,9 +71,9 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
         <h2>Attention you can <span class="accent">hear</span></h2>
       </div>
       <div class="cols-2">
-        <div class="card"><div class="icon-badge"><Icon name="clock" /></div><h3>Long, lean-back listening</h3><p>Stories run 30 to 50 minutes and viewers spend about {net.avgViewMinutes} minutes per view. People listen while they work, drive and wind down, the same way they listen to podcasts.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="clock" /></div><h3>Long, lean-back listening</h3><p>Stories run 30 to 50 minutes and the average view on {bestChannel.name} lasts more than {viewMinutes} minutes. People listen while they work, drive and wind down, the same way they listen to podcasts.</p></div>
         <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Read by a real narrator</h3><p>Your integration is performed by the human narrator of that story. No synthetic narration, which is exactly why this audience chose us.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="repeat" /></div><h3>They come back</h3><p>{Math.floor(regular)}% of our monthly audience are regular viewers, and subscribers account for {Math.floor(a.watchTimeFromSubscribersPct)}% of watch time on the main channel.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="repeat" /></div><h3>They come back</h3><p>{returningPct}% of the people who watch {main.name} each month have watched us before, and subscribers account for {Math.floor(a.watchTimeFromSubscribersPct)}% of watch time on the main channel.</p></div>
         <div class="card"><div class="icon-badge"><Icon name="shield" /></div><h3>Brand-safe fiction</h3><p>Original science fiction with no news, politics or controversy. Every script is written and edited in house before it is recorded.</p></div>
       </div>
     </div>
@@ -96,14 +107,14 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
       </div>
       <div class="table-scroll">
         <table class="compare">
-          <thead><tr><th>Channel</th><th>Subscribers</th><th>Views, last 90 days</th><th>Hours watched, last 90 days</th><th>Lifetime views</th></tr></thead>
+          <thead><tr><th>Channel</th><th>Subscribers</th><th>Views, last 90 days</th><th>Minutes watched, last 90 days</th><th>Lifetime views</th></tr></thead>
           <tbody>
             {channels.map((c) => {
               const s = stats.channels[c.id];
               return (
                 <tr>
-                  <td style="color:var(--white)"><a href={c.url} target="_blank" rel="noopener">{c.name}</a>{c.status === 'paused' ? ' (on pause)' : ''}</td>
-                  <td>{full(s.subscribers)}</td><td>{compact(s.periodViews)}</td><td>{compact(s.periodWatchHours)}</td><td>{compact(s.lifetimeViews)}</td>
+                  <td style="color:var(--white)"><a href={c.url} target="_blank" rel="noopener">{c.name}</a></td>
+                  <td>{full(s.subscribers)}</td><td>{compact(s.periodViews)}</td><td>{compact(s.periodWatchHours * 60)}</td><td>{compact(s.lifetimeViews)}</td>
                 </tr>
               );
             })}

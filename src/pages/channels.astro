@@ -7,7 +7,6 @@ import stats from '../data/stats.json';
 import channels from '../data/channels.json';
 import seriesData from '../data/series.json';
 import { compact } from '../lib/format.js';
-const year = (iso) => iso.slice(0, 4);
 ---
 <Base title="Our channels" description="The Starbound network: Starbound HFY, Starbound HFY 2 and Starbound Tales. Original human-written, human-narrated HFY stories on YouTube and Spotify.">
   <section class="page-hero">
@@ -25,23 +24,20 @@ const year = (iso) => iso.slice(0, 4);
         const s = stats.channels[c.id];
         return (
           <article class="card" style="padding:clamp(24px,4vw,40px);gap:22px">
-            <div class="split" style="align-items:start">
-              <div class="stack">
-                <span class={`pill ${c.status === 'active' ? 'pill-live' : 'pill-paused'}`}>{c.status === 'active' ? 'New stories weekly' : 'On pause'}</span>
+            <div class="stack">
+                <span class={`pill pill-${c.badgeStyle}`}>{c.badge}</span>
                 <h2>{c.name}</h2>
                 <p class="eyebrow" style="color:var(--muted)">{c.role}</p>
                 <p style="font-size:1.08rem;max-width:56ch">{c.blurb}</p>
                 <div class="btn-row" style="margin-top:10px">
-                  <a class="btn" href={c.url} target="_blank" rel="noopener"><Icon name="youtube" />Watch {c.name}</a>
+                  <a class="btn btn-youtube" href={c.url} target="_blank" rel="noopener"><Icon name="youtube" />Watch {c.name}</a>
                   {c.joinUrl && <a class="btn btn-ghost" href={c.joinUrl} target="_blank" rel="noopener">Join this channel</a>}
                 </div>
               </div>
-              <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px">
-                <div><div class="num">{compact(s.subscribers)}</div><div class="num-label">subscribers</div></div>
-                <div><div class="num">{compact(s.lifetimeViews)}</div><div class="num-label">views</div></div>
-                <div><div class="num">{compact(s.videos)}</div><div class="num-label">stories and episodes</div></div>
-                <div><div class="num">{year(c.launched)}</div><div class="num-label">launched</div></div>
-              </div>
+            <div class="chan-stats">
+              <div><div class="num">{compact(s.subscribers)}</div><div class="num-label">subscribers</div></div>
+              <div><div class="num">{compact(s.lifetimeViews)}</div><div class="num-label">views</div></div>
+              <div><div class="num">{compact(s.videos)}</div><div class="num-label">stories</div></div>
             </div>
           </article>
         );

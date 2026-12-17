@@ -14,7 +14,8 @@
       "periodViews": 3500000,
       "periodWatchHours": 768600,
       "periodSubscribersGained": 2600,
-      "monthlyAudience": 123400
+      "monthlyAudience": 123400,
+      "avgViewDurationSeconds": 1313
     },
     "UCO8LWCruCPE-CJZFc1AaX5Q": {
       "subscribers": 56664,
@@ -23,7 +24,8 @@
       "periodViews": 661800,
       "periodWatchHours": 139800,
       "periodSubscribersGained": 781,
-      "monthlyAudience": 20000
+      "monthlyAudience": 20000,
+      "avgViewDurationSeconds": 1291
     },
     "UC9tzr3QtZ_SZujfaLRQCEAA": {
       "subscribers": 5250,
@@ -32,42 +34,109 @@
       "periodViews": 107900,
       "periodWatchHours": 13700,
       "periodSubscribersGained": 1100,
-      "monthlyAudience": 6700
+      "monthlyAudience": 6700,
+      "avgViewDurationSeconds": 964
     }
   },
   "audience": {
     "source": "Starbound HFY main channel, YouTube Analytics, 28 days to 16 Dec 2026",
     "age": [
-      { "label": "13 to 17", "pct": 2.4 },
-      { "label": "18 to 24", "pct": 4.9 },
-      { "label": "25 to 34", "pct": 20.3 },
-      { "label": "35 to 44", "pct": 24.9 },
-      { "label": "45 to 54", "pct": 20.8 },
-      { "label": "55 to 64", "pct": 15.5 },
-      { "label": "65+", "pct": 11.2 }
+      {
+        "label": "13 to 17",
+        "pct": 2.4
+      },
+      {
+        "label": "18 to 24",
+        "pct": 4.9
+      },
+      {
+        "label": "25 to 34",
+        "pct": 20.3
+      },
+      {
+        "label": "35 to 44",
+        "pct": 24.9
+      },
+      {
+        "label": "45 to 54",
+        "pct": 20.8
+      },
+      {
+        "label": "55 to 64",
+        "pct": 15.5
+      },
+      {
+        "label": "65+",
+        "pct": 11.2
+      }
     ],
     "gender": [
-      { "label": "Male", "pct": 89.8 },
-      { "label": "Female", "pct": 9.6 },
-      { "label": "Other", "pct": 0.5 }
+      {
+        "label": "Male",
+        "pct": 89.8
+      },
+      {
+        "label": "Female",
+        "pct": 9.6
+      },
+      {
+        "label": "Other",
+        "pct": 0.5
+      }
     ],
     "geography": [
-      { "label": "United States", "pct": 57.6 },
-      { "label": "United Kingdom", "pct": 6.1 },
-      { "label": "Canada", "pct": 5.5 },
-      { "label": "Germany", "pct": 4.4 },
-      { "label": "Australia", "pct": 3.3 }
+      {
+        "label": "United States",
+        "pct": 57.6
+      },
+      {
+        "label": "United Kingdom",
+        "pct": 6.1
+      },
+      {
+        "label": "Canada",
+        "pct": 5.5
+      },
+      {
+        "label": "Germany",
+        "pct": 4.4
+      },
+      {
+        "label": "Australia",
+        "pct": 3.3
+      }
     ],
     "devices": [
-      { "label": "Mobile", "pct": 52.4 },
-      { "label": "Computer", "pct": 26.0 },
-      { "label": "TV", "pct": 13.6 },
-      { "label": "Tablet", "pct": 7.9 }
+      {
+        "label": "Mobile",
+        "pct": 52.4
+      },
+      {
+        "label": "Computer",
+        "pct": 26.0
+      },
+      {
+        "label": "TV",
+        "pct": 13.6
+      },
+      {
+        "label": "Tablet",
+        "pct": 7.9
+      }
     ],
     "viewerTypes": [
-      { "label": "Regular viewers", "pct": 40.3 },
-      { "label": "Casual viewers", "pct": 32.6 },
-      { "label": "New viewers", "pct": 27.2 }
+      {
+        "label": "Regular viewers",
+        "pct": 40.3
+      },
+      {
+        "label": "Casual viewers",
+        "pct": 32.6
+      },
+      {
+        "label": "New viewers",
+        "pct": 27.2
+      }
     ],
     "watchTimeFromSubscribersPct": 72.5,
     "tvCoViewRate": 1.33

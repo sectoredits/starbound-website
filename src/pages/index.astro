@@ -13,6 +13,8 @@ import seriesData from '../data/series.json';
 import { compact, networkTotals } from '../lib/format.js';
 
 const net = networkTotals(stats);
+const film = site.featuredFilm;
+const castList = film ? film.cast.slice(0, -1).join(', ') + ' and ' + film.cast.slice(-1) : '';
 const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72b13f'];
 ---
 <Base description="Starbound HFY is a storytelling network on YouTube. Original HFY sci-fi stories written and narrated by real people. Watch on YouTube or listen on Spotify.">
@@ -38,10 +40,32 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <li><b>{compact(net.subscribers)}</b> subscribers</li>
         <li><b>{compact(net.lifetimeViews)}</b> views</li>
         <li><b>{compact(net.videos)}+</b> stories</li>
-        <li><b>0</b> AI narrators</li>
+        <li><b>{team.narrators.length}</b> human narrators</li>
       </ul>
     </div>
   </section>
+
+  {film && (
+    <section class="band film">
+      <div class="wrap split">
+        <div class="player">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${film.videoId}`} title={`${film.title}: ${film.format}`} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="stack" style="gap:20px">
+          <span class="eyebrow">{film.kicker}</span>
+          <h2>Have you seen <span class="accent">{film.title}?</span></h2>
+          <ul class="film-meta">
+            <li>{film.format}</li>
+            <li>{film.runtime}</li>
+            <li>{film.chapters}</li>
+          </ul>
+          <p class="lede">{film.synopsis}</p>
+          <p class="muted">Voiced by {castList}. Written by {film.writer}.</p>
+          <div class="btn-row"><a class="btn btn-youtube" href={film.url} target="_blank" rel="noopener"><Icon name="youtube" />Watch {film.title}</a></div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section>
     <div class="wrap">
@@ -66,7 +90,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
       <div class="stack" style="gap:22px">
         <span class="eyebrow">Fresh from the booth</span>
         <h2>The latest <span class="accent">story</span></h2>
-        <p class="lede">New stories land every week across our channels. Press play here, or take us with you on your podcast app.</p>
+        <p class="lede">New stories land every day across our channels. Press play here, or take us with you on your podcast app.</p>
         <Platforms />
       </div>
     </div>
@@ -83,7 +107,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
           const s = stats.channels[c.id];
           return (
             <a class="card" href={c.url} target="_blank" rel="noopener">
-              <span class={`pill ${c.status === 'active' ? 'pill-live' : 'pill-paused'}`}>{c.status === 'active' ? 'New stories weekly' : 'On pause'}</span>
+              <span class={`pill pill-${c.badgeStyle}`}>{c.badge}</span>
               <h3>{c.name}</h3>
               <p>{c.role}</p>
               <div class="push"><span class="num">{compact(s.subscribers)}</span> <span class="num-label">subscribers</span></div>
@@ -121,11 +145,11 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <p class="lede">The people you actually hear. Each one has a playlist of every story they have performed.</p>
       </div>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-        {team.narrators.filter((n) => n.playlist).map((n, i) => (
+        {team.narrators.filter((n) => n.playlist).slice(0, 6).map((n, i) => (
           <a class="card patch" href={n.playlist} target="_blank" rel="noopener">
             <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.name[0]}</div>
             <h3>{n.name}</h3>
-            <span class="patch-count">{n.stories} stories</span>
+            <span class="patch-count">Narrator</span>
           </a>
         ))}
       </div>
@@ -175,7 +199,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
       <div class="stack" style="gap:20px">
         <span class="eyebrow">For brands</span>
         <h2>Sponsor a story people <span class="accent">finish</span></h2>
-        <p class="lede">{compact(net.periodViews)} views and {compact(net.periodWatchHours)} hours of listening in the last 90 days, read to an audience that trusts the voice in their ears.</p>
+        <p class="lede">{compact(net.periodViews)} views and {compact(net.periodWatchMinutes)} minutes of listening in the last 90 days, read to an audience that trusts the voice in their ears.</p>
         <div class="btn-row"><a class="btn" href="/sponsors">See our numbers</a></div>
       </div>
       <div class="cols-2">

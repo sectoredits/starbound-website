@@ -1,79 +1,67 @@
 {
+  "_readme": "Narrators and writers shown on /team. Use the public name each person is known by. Narrators are listed most popular first (by views on their playlist, last checked 17 Dec 2026); the home page shows the first six. Do not show story counts. Optional narrator fields: photo, line. Writers: name and line (their role).",
   "narrators": [
     {
       "name": "RogueWolf",
-      "stories": 90,
-      "line": "The voice behind more Starbound stories than anyone else.",
       "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTqtYKaOjF410xC3-y6K2s_"
     },
     {
-      "name": "Duck",
-      "stories": 74,
-      "line": "",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTryv2L_J-gje0vrsKl3TgH"
-    },
-    {
-      "name": "ASinn",
-      "stories": 56,
-      "line": "",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRmUYwSLTnMenOqRCIiYYrP"
-    },
-    {
       "name": "Larissa",
-      "stories": 41,
-      "line": "",
       "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTDBtZfAal1vNgHchNeK97D"
     },
     {
-      "name": "VoiceOgre",
-      "stories": 38,
-      "line": "",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRMEnOexZlxbx1mmqwpAnCp"
-    },
-    {
-      "name": "Mattlatta",
-      "stories": 9,
-      "line": "",
-      "playlist": "https://www.youtube.com/playlist?list=PLFU9JuFDiMpQ"
+      "name": "General G",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VQz78rjlVYLPzTsL4HuQwIe"
     },
     {
       "name": "Chikondi",
-      "channel": "Starbound HFY"
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRWwNgDLWopcLiXnUENzj11"
     },
     {
-      "name": "Elena",
-      "channel": "Starbound Tales"
+      "name": "VoiceOgre",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRMEnOexZlxbx1mmqwpAnCp"
     },
     {
-      "name": "Lissa",
-      "channel": "Starbound Tales"
+      "name": "Duck",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTryv2L_J-gje0vrsKl3TgH"
     },
     {
-      "name": "Ky",
-      "channel": "Starbound Tales"
+      "name": "Dan Bound",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VSMk0U0eY-k1S-_9HcEcKvD"
+    },
+    {
+      "name": "ASinn",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRmUYwSLTnMenOqRCIiYYrP"
+    },
+    {
+      "name": "Aurum",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VSlfdCD75fTM_dr1L5VejqR"
+    },
+    {
+      "name": "Carol",
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTjbjMH_igtv5RoI3zhsEOf"
+    },
+    {
+      "name": "Mattlatta",
+      "playlist": "https://www.youtube.com/playlist?list=PLFU9JuFDiMpQ"
     }
   ],
   "writers": [
     {
       "name": "Douglass",
-      "line": "Writer and story editor"
+      "line": "Head writer"
     },
     {
       "name": "AUsam",
-      "line": "Writer, Starbound HFY and Starbound Tales"
-    },
-    {
-      "name": "Morgan MacTavish",
-      "line": "Writer, Starbound HFY"
+      "line": "Writer"
     },
     {
       "name": "Queen of the Night",
-      "line": "Writer, Starbound HFY"
+      "line": "Writer"
     },
     {
       "name": "Simple Lobster",
-      "line": "Writer, Starbound Tales"
+      "line": "Writer"
     }
-  ],
-  "_readme": "Narrators and writers shown on /team. Use the public name each person is known by. Optional fields: stories, playlist, photo, line, channel."
+  ]
 }

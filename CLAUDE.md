@@ -8,10 +8,10 @@ Static site for starboundhfy.com, built with Astro. Pushing to `main` publishes 
 
 ## Where content lives
 Almost every change is a JSON edit in `src/data/`:
-- `site.json`: links (YouTube, Spotify, Apple Podcasts, Patreon, shop), contact emails and the newsletter block. The newsletter form only shows once `newsletter.formAction` is set.
+- `site.json`: links (YouTube, Spotify, Apple Podcasts, Patreon, shop), contact emails, the newsletter block and `featuredFilm` (the film promoted near the top of the home page; delete the block to hide the section). The newsletter form only shows once `newsletter.formAction` is set.
 - `stats.json`: all numbers shown on the home, channels and sponsors pages.
-- `channels.json`: channel names, blurbs and status (`active` or `paused`).
-- `team.json`: narrators (name, story count, playlist, optional `photo` and `line`) and writers.
+- `channels.json`: channel names, blurbs, join links and the badge on each card (`badge` text, `badgeStyle` of `live` or `new`).
+- `team.json`: narrators (name, playlist, optional `photo` and `line`) and writers. Narrators are ordered most popular first, by views on their playlist. The home page shows the first six.
 - `series.json`: original series cards.
 - `jobs.json`: careers page roles. Set `open` to false to hide a role.
 - `membership.json`: join page copy, perks and prices.
@@ -23,13 +23,15 @@ Pages are in `src/pages/`, shared pieces in `src/components/`, all styling in `s
 - Brand spelling is "Starbound". Tagline: "Stories read by humans, not machines."
 - No em dashes in copy.
 - Never publish revenue figures, member counts or anyone's real name. Team members appear under the public name they are known by.
+- Do not show story counts for narrators (it should not read as a competition), and do not describe any channel as paused.
+- The main brand name in the header and footer is just "Starbound".
 - A platform button (Spotify, Apple Podcasts) only shows when its link in `site.json` is not empty.
 - Colours: space #101428, sky #75bcfe, sea #0b69af, land #72b13f, white #efefef.
 
 ## Quarterly stats refresh
 Do this in the first week of January, April, July and October, or when Ben asks.
 1. In YouTube Studio open Analytics for each channel (Starbound HFY, Starbound HFY 2, Starbound Tales) and set the period to 90 days.
-2. From Overview copy views, watch time (hours), subscribers gained and total subscribers. From the public channel page copy lifetime views and video count.
+2. From Overview copy views, watch time (hours), subscribers gained and total subscribers. From the Content tab copy "Avg. view duration" and store it in seconds as `avgViewDurationSeconds` (the sponsors page shows the highest of the three channels). From the Audience tab copy the monthly audience. From the public channel page copy lifetime views and video count.
 3. From the main channel's Audience tab copy age, gender, top geographies, device type, watch behaviour (new, casual, regular), watch time from subscribers and the TV co-view rate.
 4. Update `src/data/stats.json`: the numbers, `period.start`, `period.end`, `updated` and `audience.source`.
 5. Build, commit and push. Totals and percentages on the pages are calculated from this file.

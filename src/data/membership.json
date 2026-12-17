@@ -12,7 +12,7 @@
       "Priority replies to your comments"
     ],
     "priceNote": "a month, per channel. Price varies by country.",
-    "note": "Starbound HFY 2 does not offer YouTube memberships yet. Its early stories are on Patreon."
+    "note": ""
   },
   "patreon": {
     "name": "Starbound on Patreon",
@@ -28,6 +28,7 @@
       "Directly pays our writers and narrators"
     ],
     "priceNote": "a month, for every channel.",
-    "note": "Just want to back the team? The $5 Supporter tier does that, without early access."
+    "note": "Just want to back the team? The $5 Supporter tier does that, without early access.",
+    "freeNote": "Free members get our posts and updates on Patreon, with no payment details needed."
   }
 }

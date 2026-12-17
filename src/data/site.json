@@ -34,5 +34,22 @@
       "First news on big projects, new channels and hiring",
       "Subscriber-only discounts for the Starbound shop"
     ]
+  },
+  "featuredFilm": {
+    "title": "The Catalyst",
+    "videoId": "PIOVrSMFlyw",
+    "url": "https://www.youtube.com/watch?v=PIOVrSMFlyw",
+    "kicker": "Our feature film",
+    "format": "Full-cast animated movie",
+    "runtime": "3 hours 41 minutes",
+    "chapters": "6 chapters",
+    "synopsis": "When an unknown fleet tears through humanity's most remote outpost, Lieutenant Cameron Zhao is the only one who makes it out alive. Their weapons shrug off everything the Federation throws at them, and they are heading for Earth.",
+    "cast": [
+      "Aurum",
+      "Veronica",
+      "Chikondi",
+      "VoiceOgre"
+    ],
+    "writer": "DumpstrFyre"
   }
 }
