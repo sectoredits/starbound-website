@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import site from '../data/site.json';
+import jobs from '../data/jobs.json';
+const roles = jobs.roles.filter((r) => r.open);
+const mailFor = (r) => `mailto:${site.emails.careers}?subject=${encodeURIComponent('Application: ' + r.title)}`;
+---
+<Base title="Careers" description="Write or narrate for Starbound HFY. Open freelance roles for fiction writers and narrators on a human-made storytelling network.">
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">Careers</span>
+      <h1>Make stories for a <span class="accent">living.</span></h1>
+      <p class="lede">Starbound pays people to do what machines cannot: write stories worth hearing and perform them with heart. If that sounds like you, we would like to hear from you.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Open roles</span>
+        <h2>{roles.length > 0 ? <>Now <span class="accent">hiring</span></> : <>No open roles <span class="accent">right now</span></>}</h2>
+      </div>
+      <div class="stack-lg">
+        {roles.map((r) => (
+          <article class="card job" id={r.slug} style="padding:clamp(24px,4vw,38px)">
+            <div class="job-meta"><span class="pill pill-plain">{r.type}</span><span class="pill pill-plain">{r.location}</span></div>
+            <h3 style="font-size:1.6rem;text-transform:uppercase">{r.title}</h3>
+            <p style="font-size:1.06rem;max-width:68ch">{r.about}</p>
+            <div class="job-cols">
+              <div><h4>What you will do</h4><ul>{r.youWill.map((x) => <li>{x}</li>)}</ul></div>
+              <div><h4>What you bring</h4><ul>{r.youHave.map((x) => <li>{x}</li>)}</ul></div>
+            </div>
+            <div><h4>How to apply</h4><p>{r.apply} Email <a href={mailFor(r)}>{site.emails.careers}</a>.</p></div>
+            <div><a class="btn" href={mailFor(r)}>Apply for this role</a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack" style="gap:20px;align-items:flex-start">
+      <span class="eyebrow">Something else?</span>
+      <h2>Open <span class="accent">applications</span></h2>
+      <p class="lede">Editors, artists, animators and producers are welcome to introduce themselves. Tell us what you do and show us your work.</p>
+      <a class="btn btn-ghost" href={`mailto:${site.emails.careers}?subject=${encodeURIComponent('Open application')}`}>{site.emails.careers}</a>
+    </div>
+  </section>
+</Base>

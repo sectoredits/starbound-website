@@ -1,0 +1,36 @@
+---
+import site from '../data/site.json';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  ['/channels', 'Channels'],
+  ['/team', 'Team'],
+  ['/join', 'Membership'],
+  ['/sponsors', 'Sponsors'],
+  ['/careers', 'Careers'],
+  ['/faq', 'FAQ'],
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Starbound HFY home">
+      <img src="/img/logo.webp" alt="" width="44" height="44" />
+      <span>Starbound<small>HFY</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      <a href={site.links.shop} target="_blank" rel="noopener">Shop</a>
+      <a class="btn btn-sm" href={site.links.youtube} target="_blank" rel="noopener">Watch now</a>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
+    if (!b || !n) return;
+    b.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>

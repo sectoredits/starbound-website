@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+---
+<Base title="Lost in space">
+  <section class="page-hero" style="min-height:60vh">
+    <Stars />
+    <div class="wrap stack">
+      <span class="eyebrow">Error 404</span>
+      <h1>Lost in <span class="accent">space.</span></h1>
+      <p class="lede">That page is not on any of our star charts.</p>
+      <div><a class="btn" href="/">Back to Earth</a></div>
+    </div>
+  </section>
+</Base>

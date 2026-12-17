@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import Icon from '../components/Icon.astro';
+import Bars from '../components/Bars.astro';
+import site from '../data/site.json';
+import stats from '../data/stats.json';
+import channels from '../data/channels.json';
+import { compact, full, fmtDate, networkTotals } from '../lib/format.js';
+
+const net = networkTotals(stats);
+const a = stats.audience;
+const pct = (rows, labels) => Math.floor(rows.filter((r) => labels.includes(r.label)).reduce((s, r) => s + r.pct, 0));
+const core = ['25 to 34', '35 to 44', '45 to 54', '55 to 64'];
+const coreAge = pct(a.age, core);
+const english = ['United States', 'United Kingdom', 'Canada', 'Australia'];
+const englishPct = pct(a.geography, english);
+const regular = a.viewerTypes.find((v) => v.label === 'Regular viewers').pct;
+const tv = a.devices.find((d) => d.label === 'TV').pct;
+const male = a.gender.find((g) => g.label === 'Male').pct;
+const periodText = `${fmtDate(stats.period.start)} to ${fmtDate(stats.period.end)}`;
+const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Sponsoring Starbound HFY')}`;
+---
+<Base title="Sponsor Starbound HFY" description={`Sponsor Starbound HFY: ${compact(net.periodViews)} views and ${compact(net.periodWatchHours)} hours of watch time in the last 90 days, ${compact(net.subscribers)} subscribers, and host-read integrations by human narrators. Contact ${site.emails.sponsors}.`}>
+  <section class="page-hero deck-hero">
+    <Stars />
+    <div class="wrap stack">
+      <span class="eyebrow">Sponsorship</span>
+      <h1>An audience that stays for the <span class="accent">whole story.</span></h1>
+      <p class="lede">Starbound is a network of human-written, human-narrated sci-fi channels. Our listeners settle in for long stories, and your message is read by a voice they already trust.</p>
+      <div class="btn-row">
+        <a class="btn" href={mail}>Start a conversation</a>
+        <a class="btn btn-ghost" href="#numbers">See the numbers</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{stats.period.label}: {periodText}</span>
+        <h2>The network in <span class="accent">numbers</span></h2>
+      </div>
+      <div class="cols-3 kpi-grid">
+        <div class="kpi kpi-hero"><div class="num">{compact(net.periodViews)}</div><div class="num-label">views in the last 90 days</div></div>
+        <div class="kpi kpi-hero"><div class="num">{compact(net.periodWatchHours)}</div><div class="num-label">hours watched in the last 90 days</div></div>
+        <div class="kpi kpi-hero"><div class="num">{net.avgViewMinutes}<small>min</small></div><div class="num-label">average time spent per view</div></div>
+        <div class="kpi"><div class="num">{compact(net.subscribers)}</div><div class="num-label">subscribers across the network</div></div>
+        <div class="kpi"><div class="num">{compact(net.lifetimeViews)}</div><div class="num-label">lifetime views</div></div>
+        <div class="kpi"><div class="num">{compact(net.videos)}+</div><div class="num-label">stories and episodes published</div></div>
+      </div>
+      <p class="source-note" style="margin-top:22px">Source: YouTube Analytics for all Starbound channels combined. Figures are refreshed every quarter. Last updated {fmtDate(stats.updated)}.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why it works</span>
+        <h2>Attention you can <span class="accent">hear</span></h2>
+      </div>
+      <div class="cols-2">
+        <div class="card"><div class="icon-badge"><Icon name="clock" /></div><h3>Long, lean-back listening</h3><p>Stories run 30 to 50 minutes and viewers spend about {net.avgViewMinutes} minutes per view. People listen while they work, drive and wind down, the same way they listen to podcasts.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Read by a real narrator</h3><p>Your integration is performed by the human narrator of that story. No synthetic voices anywhere on the network, which is exactly why this audience chose us.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="repeat" /></div><h3>They come back</h3><p>{Math.floor(regular)}% of our monthly audience are regular viewers, and subscribers account for {Math.floor(a.watchTimeFromSubscribersPct)}% of watch time on the main channel.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="shield" /></div><h3>Brand-safe fiction</h3><p>Original science fiction with no news, politics or controversy. Every script is written and edited in house before it is recorded.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who is listening</span>
+        <h2>The <span class="accent">audience</span></h2>
+        <p class="callout" style="max-width:26ch">Adults with spending power: <em>{coreAge}%</em> are aged 25 to 64, and <em>{englishPct}%</em> are in the US, UK, Canada and Australia.</p>
+      </div>
+      <div class="cols-2">
+        <div class="card"><h3>Age</h3><Bars rows={a.age} highlight={core} /></div>
+        <div class="card"><h3>Top countries</h3><Bars rows={a.geography} highlight={['United States']} />
+          <h3 style="margin-top:14px">Gender</h3><Bars rows={a.gender} highlight={['Male']} /></div>
+        <div class="card"><h3>Where they watch</h3><Bars rows={a.devices} />
+          <p>{tv}% of watch time is on a TV, where an average of {a.tvCoViewRate} people watch together.</p></div>
+        <div class="card"><h3>How often they return</h3><Bars rows={a.viewerTypes} highlight={['Regular viewers']} />
+          <p>A {Math.floor(male)}% male audience, mostly aged 25 and over, that returns week after week.</p></div>
+      </div>
+      <p class="source-note" style="margin-top:22px">Source: {a.source}.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Where your brand appears</span>
+        <h2>The <span class="accent">channels</span></h2>
+      </div>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead><tr><th>Channel</th><th>Subscribers</th><th>Views, last 90 days</th><th>Hours watched, last 90 days</th><th>Lifetime views</th></tr></thead>
+          <tbody>
+            {channels.map((c) => {
+              const s = stats.channels[c.id];
+              return (
+                <tr>
+                  <td style="color:var(--white)"><a href={c.url} target="_blank" rel="noopener">{c.name}</a>{c.status === 'paused' ? ' (on pause)' : ''}</td>
+                  <td>{full(s.subscribers)}</td><td>{compact(s.periodViews)}</td><td>{compact(s.periodWatchHours)}</td><td>{compact(s.lifetimeViews)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note" style="margin-top:18px">Stories are also published as a podcast on Spotify and Apple Podcasts.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ways to work together</span>
+        <h2>Sponsorship <span class="accent">options</span></h2>
+        <p class="lede">These are starting points. Tell us what you want to achieve and we will shape a campaign around it.</p>
+      </div>
+      <div class="steps cols-3">
+        <div class="card"><h3>Host-read integration</h3><p>A sponsor message performed by the narrator inside a story, in their own voice and style.</p></div>
+        <div class="card"><h3>Series sponsorship</h3><p>Present a full original series or omnibus, with your brand attached to every episode.</p></div>
+        <div class="card"><h3>Network package</h3><p>Run across both HFY channels and our podcast feeds for the widest reach.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band">
+    <div class="wrap stack" style="align-items:center;gap:20px">
+      <h2>Let's tell your story</h2>
+      <p class="lede">Email us with your brand, timing and goals. We reply to every sponsorship enquiry.</p>
+      <a class="email-big" href={mail}>{site.emails.sponsors}</a>
+    </div>
+  </section>
+</Base>

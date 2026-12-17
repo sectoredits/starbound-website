@@ -1,0 +1,14 @@
+---
+// Horizontal bars with the value printed on every row. Rows flagged in `highlight` are drawn in white.
+const { rows, highlight = [] } = Astro.props;
+const max = Math.max(...rows.map((r) => r.pct));
+---
+<div class="bars">
+  {rows.map((r) => (
+    <div class={`bar-row ${highlight.includes(r.label) ? 'hi' : ''}`}>
+      <span>{r.label}</span>
+      <div class="bar-track"><div class="bar-fill" style={`width:${(r.pct / max) * 100}%`} /></div>
+      <b>{r.pct}%</b>
+    </div>
+  ))}
+</div>

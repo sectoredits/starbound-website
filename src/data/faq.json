@@ -1,0 +1,35 @@
+[
+  {
+    "group": "The stories",
+    "items": [
+      { "q": "What does HFY mean?", "a": "HFY stands for Humanity, F*** Yeah. It is a genre of science fiction where humans are the remarkable ones: the stubborn, inventive, hard-to-kill species the rest of the galaxy learns not to underestimate." },
+      { "q": "Are your stories written or narrated by AI?", "a": "No. Every Starbound story is written by a human writer and performed by a human narrator. It is the whole point of what we do, and it is why you can follow your favourite narrator by name." },
+      { "q": "Are these stories taken from Reddit or other sites?", "a": "No. Our stories are originals, written by our own team of writers for Starbound." },
+      { "q": "How long is a story?", "a": "Most standalone stories run between 30 and 50 minutes. Our series run across many episodes, and the complete omnibus editions can last several hours." },
+      { "q": "Where should I start?", "a": "Try one of our original series such as Frairen & Rimiki or Sunspire Academy, or pick a narrator on the team page and work through their playlist." }
+    ]
+  },
+  {
+    "group": "Watching and listening",
+    "items": [
+      { "q": "Where can I listen?", "a": "On YouTube, Spotify and Apple Podcasts. YouTube has everything, including series playlists and animated films. Spotify and Apple Podcasts are best for listening on the go." },
+      { "q": "What is the difference between your channels?", "a": "Starbound HFY is the main channel. Starbound HFY 2 is a second feed of HFY stories from the same team. Starbound Tales tells the warmer, more romantic side of HFY and is currently on pause." },
+      { "q": "Can I use your stories or audio in my own videos?", "a": "No. Our stories and recordings are original copyrighted work and cannot be reuploaded or reused without written permission." }
+    ]
+  },
+  {
+    "group": "Membership",
+    "items": [
+      { "q": "What do members get?", "a": "Early access to stories. YouTube channel members get early stories on the channel they join. Patreon members get every story from every channel first, plus written versions and access to the community." },
+      { "q": "Should I join on YouTube or Patreon?", "a": "If you only follow one channel and want everything inside YouTube, a channel membership is the simple choice. If you listen across Starbound, Patreon covers all channels in one membership and comes with more extras." },
+      { "q": "Where does my membership money go?", "a": "To the people who make the stories. Memberships help us pay our writers and narrators." }
+    ]
+  },
+  {
+    "group": "Working with us",
+    "items": [
+      { "q": "Can I write or narrate for Starbound?", "a": "Yes, we are always glad to hear from writers and narrators. Open roles and how to apply are on the careers page." },
+      { "q": "Do you work with sponsors?", "a": "Yes. Our audience numbers and sponsorship options are on the sponsors page, or you can email sponsor@starboundhfy.com." }
+    ]
+  }
+]

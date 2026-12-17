@@ -1,0 +1,47 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="44" height="44" loading="lazy" /><span>Starbound<small>HFY</small></span></a>
+        <p class="muted" style="max-width:34ch">A storytelling network on YouTube. Original stories written and voiced by real people.</p>
+      </div>
+      <div>
+        <h4>Watch and listen</h4>
+        <ul>
+          <li><a href={site.links.youtube} target="_blank" rel="noopener">Starbound HFY on YouTube</a></li>
+          <li><a href={site.links.youtube2} target="_blank" rel="noopener">Starbound HFY 2</a></li>
+          <li><a href={site.links.youtubeTales} target="_blank" rel="noopener">Starbound Tales</a></li>
+          <li><a href={site.links.spotify} target="_blank" rel="noopener">Spotify</a></li>
+          <li><a href={site.links.applePodcasts} target="_blank" rel="noopener">Apple Podcasts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Starbound</h4>
+        <ul>
+          <li><a href="/channels">Channels</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/join">Become a member</a></li>
+          <li><a href={site.links.patreon} target="_blank" rel="noopener">Patreon</a></li>
+          <li><a href={site.links.shop} target="_blank" rel="noopener">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Work with us</h4>
+        <ul>
+          <li><a href="/sponsors">Sponsors</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href={`mailto:${site.emails.sponsors}`}>{site.emails.sponsors}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; {year} Starbound HFY. All stories are original works.</span>
+      <span>Stories read by humans, not machines.</span>
+    </div>
+  </div>
+</footer>

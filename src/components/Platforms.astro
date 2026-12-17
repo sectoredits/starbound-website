@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+const { verb = 'short' } = Astro.props;
+---
+<div class="btn-row">
+  <a class="btn" href={site.links.youtube} target="_blank" rel="noopener"><Icon name="youtube" />{verb === 'long' ? 'Watch on YouTube' : 'YouTube'}</a>
+  <a class="btn btn-white" href={site.links.spotify} target="_blank" rel="noopener"><Icon name="spotify" />Spotify</a>
+  <a class="btn btn-white" href={site.links.applePodcasts} target="_blank" rel="noopener"><Icon name="podcast" />Apple Podcasts</a>
+</div>

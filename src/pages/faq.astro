@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import site from '../data/site.json';
+import faq from '../data/faq.json';
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+}];
+---
+<Base title="FAQ" description="Answers to common questions about Starbound HFY: what HFY means, whether our stories use AI (they do not), where to listen, and how membership works." schema={schema}>
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">FAQ</span>
+      <h1>Questions, <span class="accent">answered.</span></h1>
+      <p class="lede">The things listeners ask us most often.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap stack-lg" style="max-width:860px">
+      {faq.map((g) => (
+        <div class="faq-group">
+          <h2 style="font-size:1.3rem;margin-bottom:6px">{g.group}</h2>
+          {g.items.map((i) => (
+            <details class="faq"><summary>{i.q}</summary><p>{i.a}</p></details>
+          ))}
+        </div>
+      ))}
+      <div class="card">
+        <h3>Still curious?</h3>
+        <p>Ask us in the comments of any story on YouTube. For sponsorship, email <a href={`mailto:${site.emails.sponsors}`}>{site.emails.sponsors}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

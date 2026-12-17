@@ -1,0 +1,13 @@
+---
+// Scattered four-point stars like the ones in the logo. Positions are fixed so the layout is stable.
+const { density = 'normal' } = Astro.props;
+const all = [
+  [4, 12, 18, 0], [11, 62, 10, 1.2], [19, 30, 12, 2.1], [27, 8, 9, 0.6], [36, 48, 8, 3.1], [44, 16, 14, 1.7],
+  [53, 70, 9, 2.6], [61, 6, 11, 0.3], [68, 38, 8, 3.6], [74, 14, 20, 1.1], [82, 58, 10, 2.9], [88, 26, 12, 0.9],
+  [94, 8, 9, 2.3], [97, 46, 14, 1.5], [7, 84, 9, 3.3], [58, 90, 10, 0.4], [32, 78, 12, 1.9], [79, 82, 8, 2.7],
+];
+const stars = density === 'light' ? all.filter((_, i) => i % 2 === 0) : all;
+---
+<div class="stars" aria-hidden="true">
+  {stars.map(([x, y, s, d]) => <i style={`left:${x}%;top:${y}%;--s:${s}px;--d:${d}s`} />)}
+</div>

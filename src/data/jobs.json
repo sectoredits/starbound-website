@@ -1,0 +1,45 @@
+{
+  "_readme": "Open roles shown on /careers. Set open to false to hide a role without deleting it.",
+  "roles": [
+    {
+      "slug": "story-writer",
+      "title": "HFY Story Writer",
+      "type": "Freelance",
+      "location": "Remote",
+      "open": true,
+      "summary": "Write original HFY sci-fi stories for our narrators to perform.",
+      "about": "Every Starbound story starts with a writer. You pitch ideas, write complete standalone stories built to be heard out loud, and work with our editors to get them ready for the booth.",
+      "youWill": [
+        "Pitch and write original HFY stories to an agreed brief and length",
+        "Write for the ear: clear scenes, strong dialogue and an ending that lands",
+        "Take editorial notes and turn revisions around on schedule"
+      ],
+      "youHave": [
+        "A feel for HFY and what its audience loves",
+        "Fiction samples you can share",
+        "Your own words. We do not accept AI-written stories"
+      ],
+      "apply": "Send two or three fiction samples and a short note about your favourite HFY story."
+    },
+    {
+      "slug": "narrator",
+      "title": "Narrator",
+      "type": "Freelance",
+      "location": "Remote",
+      "open": true,
+      "summary": "Perform our stories as the voice listeners hear.",
+      "about": "Narrators are the people our audience knows by name. You record long-form stories from your own studio, give each character a voice and deliver clean audio on a regular schedule.",
+      "youWill": [
+        "Narrate stories of roughly 30 to 50 minutes",
+        "Voice a cast of humans and aliens with range and consistency",
+        "Deliver clean, edited audio to our production team"
+      ],
+      "youHave": [
+        "A home studio with broadcast-quality sound",
+        "Long-form narration or audiobook experience",
+        "A demo reel, ideally with character work"
+      ],
+      "apply": "Send a link to your demo reel and tell us about your recording setup."
+    }
+  ]
+}

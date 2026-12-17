@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import Platforms from '../components/Platforms.astro';
+import Icon from '../components/Icon.astro';
+import stats from '../data/stats.json';
+import channels from '../data/channels.json';
+import seriesData from '../data/series.json';
+import { compact } from '../lib/format.js';
+const year = (iso) => iso.slice(0, 4);
+---
+<Base title="Our channels" description="The Starbound network: Starbound HFY, Starbound HFY 2 and Starbound Tales. Original human-written, human-narrated HFY stories on YouTube, Spotify and Apple Podcasts.">
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">The network</span>
+      <h1>Three channels. <span class="accent">One crew.</span></h1>
+      <p class="lede">Every Starbound channel is made by the same team of writers and narrators. Pick the flavour of HFY you are in the mood for.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap stack-lg">
+      {channels.map((c) => {
+        const s = stats.channels[c.id];
+        return (
+          <article class="card" style="padding:clamp(24px,4vw,40px);gap:22px">
+            <div class="split" style="align-items:start">
+              <div class="stack">
+                <span class={`pill ${c.status === 'active' ? 'pill-live' : 'pill-paused'}`}>{c.status === 'active' ? 'New stories weekly' : 'On pause'}</span>
+                <h2>{c.name}</h2>
+                <p class="eyebrow" style="color:var(--muted)">{c.role}</p>
+                <p style="font-size:1.08rem;max-width:56ch">{c.blurb}</p>
+                <div class="btn-row" style="margin-top:10px">
+                  <a class="btn" href={c.url} target="_blank" rel="noopener"><Icon name="youtube" />Watch {c.name}</a>
+                  <a class="btn btn-ghost" href={c.joinUrl} target="_blank" rel="noopener">Join this channel</a>
+                </div>
+              </div>
+              <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px">
+                <div><div class="num">{compact(s.subscribers)}</div><div class="num-label">subscribers</div></div>
+                <div><div class="num">{compact(s.lifetimeViews)}</div><div class="num-label">views</div></div>
+                <div><div class="num">{compact(s.videos)}</div><div class="num-label">stories and episodes</div></div>
+                <div><div class="num">{year(c.launched)}</div><div class="num-label">launched</div></div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Starbound originals</span>
+        <h2>Original <span class="accent">series</span></h2>
+        <p class="lede">Long-running stories with returning characters, on the main channel. Complete omnibus editions are there too if you want a whole saga in one sitting.</p>
+      </div>
+      <div class="grid grid-4">
+        {seriesData.series.map((s) => (
+          <a class="card series-card" href={s.url} target="_blank" rel="noopener">
+            <div class="thumb"><img src={`https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.remove()" /></div>
+            <div class="body"><h3>{s.title}</h3><span class="muted">{s.meta}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:24px;align-items:flex-start">
+      <span class="eyebrow">Prefer audio?</span>
+      <h2>Take us <span class="accent">with you</span></h2>
+      <p class="lede">Starbound HFY is also a podcast. Same stories, same narrators, in your pocket.</p>
+      <Platforms verb="long" />
+    </div>
+  </section>
+</Base>

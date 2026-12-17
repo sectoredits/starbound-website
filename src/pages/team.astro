@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import Icon from '../components/Icon.astro';
+import team from '../data/team.json';
+const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
+const totalStories = team.narrators.reduce((a, n) => a + n.stories, 0);
+---
+<Base title="Meet the team" description="Meet the human narrators and writers behind Starbound HFY. Real voices and real writers behind every story.">
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">The crew</span>
+      <h1>Real voices. <span class="accent">Real writers.</span></h1>
+      <p class="lede">No synthetic voices and no generated scripts. These are the people behind every Starbound story.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Narrators</span>
+        <h2>The voices you <span class="accent">know</span></h2>
+        <p class="lede">{team.narrators.length} narrators and more than {Math.floor(totalStories / 50) * 50} narrated stories between them. Follow a narrator's playlist to hear everything they have performed.</p>
+      </div>
+      <div class="grid grid-3">
+        {team.narrators.map((n, i) => (
+          <article class="card patch" style="padding:32px 26px">
+            <div class="patch-badge" style={`--c:${patchColors[i % 3]};width:140px;height:140px;font-size:3rem`}>
+              {n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" /> : n.name[0]}
+            </div>
+            <h3 style="font-size:1.5rem">{n.name}</h3>
+            <span class="patch-count">Narrator · {n.stories} stories</span>
+            {n.line && <p>{n.line}</p>}
+            <div class="push"><a class="btn btn-ghost btn-sm" href={n.playlist} target="_blank" rel="noopener"><Icon name="youtube" />Hear {n.name}</a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Writers</span>
+        <h2>The writers' <span class="accent">room</span></h2>
+        <p class="lede">Every story starts as a blank page and a person with an idea. Our writers pitch, draft and revise each story before it ever reaches a microphone.</p>
+      </div>
+      {team.writers.length > 0 ? (
+        <div class="grid grid-4">
+          {team.writers.map((w) => (
+            <article class="card">
+              <div class="icon-badge"><Icon name="pen" /></div>
+              <h3>{w.name}</h3>
+              {w.line && <p>{w.line}</p>}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="card" style="max-width:720px">
+          <div class="icon-badge"><Icon name="pen" /></div>
+          <h3>Written by our own team</h3>
+          <p>Starbound stories are originals, written in house by a team of fiction writers who love the genre as much as you do.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:22px;align-items:flex-start">
+      <span class="eyebrow">Join the crew</span>
+      <h2>Want to write or <span class="accent">narrate?</span></h2>
+      <p class="lede">We are always glad to hear from fiction writers and narrators.</p>
+      <a class="btn" href="/careers">See open roles</a>
+    </div>
+  </section>
+</Base>

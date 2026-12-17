@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import Horizon from '../components/Horizon.astro';
+import Platforms from '../components/Platforms.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import stats from '../data/stats.json';
+import channels from '../data/channels.json';
+import team from '../data/team.json';
+import seriesData from '../data/series.json';
+import { compact, networkTotals } from '../lib/format.js';
+
+const net = networkTotals(stats);
+const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72b13f'];
+---
+<Base description="Starbound HFY is a storytelling network on YouTube. Original HFY sci-fi stories written and narrated by real people. Watch on YouTube or listen on Spotify and Apple Podcasts.">
+  <section class="hero">
+    <Stars />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">A storytelling network on YouTube</span>
+        <h1><span class="l">Stories read by</span><span class="l accent">humans.</span><span class="l">Not <span class="strike">machines.</span></span></h1>
+        <p class="lede">Original HFY sci-fi, written and voiced by real people. Humanity against the galaxy, told by narrators you will know by name.</p>
+        <div class="stack" style="gap:14px">
+          <span class="cta-label">Watch or listen on</span>
+          <Platforms verb="long" />
+        </div>
+      </div>
+      <img class="hero-logo float" src="/img/logo.webp" alt="Starbound HFY mission patch: a shuttle launching from Earth" width="640" height="640" />
+    </div>
+    <div class="horizon">
+      <Horizon />
+    </div>
+    <div class="hero-stats">
+      <ul class="wrap">
+        <li><b>{compact(net.subscribers)}</b> subscribers</li>
+        <li><b>{compact(net.lifetimeViews)}</b> views</li>
+        <li><b>{compact(net.videos)}+</b> stories</li>
+        <li><b>0</b> AI narrators</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Starbound</span>
+        <h2>Made by people, <span class="accent">start to finish</span></h2>
+        <p class="lede">HFY means Humanity, F*** Yeah. It would be strange to hand stories about human brilliance to a machine, so we never do.</p>
+      </div>
+      <div class="cols-3">
+        <div class="card"><div class="icon-badge"><Icon name="pen" /></div><h3>Written by writers</h3><p>Every story is an original, written for Starbound by our own team. Nothing scraped, nothing generated.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Voiced by narrators</h3><p>Real performers with real range. Find a voice you love and follow their playlist.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="human" /></div><h3>Paid for by listeners</h3><p>Memberships go to the writers and narrators who make the stories you hear.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="player">
+        <iframe src={`https://www.youtube-nocookie.com/embed/videoseries?list=${site.latestUploadsPlaylist}`} title="Latest Starbound HFY story" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="stack" style="gap:22px">
+        <span class="eyebrow">Fresh from the booth</span>
+        <h2>The latest <span class="accent">story</span></h2>
+        <p class="lede">New stories land every week across our channels. Press play here, or take us with you on your podcast app.</p>
+        <Platforms />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The network</span>
+        <h2>Our <span class="accent">channels</span></h2>
+      </div>
+      <div class="grid grid-3">
+        {channels.map((c) => {
+          const s = stats.channels[c.id];
+          return (
+            <a class="card" href={c.url} target="_blank" rel="noopener">
+              <span class={`pill ${c.status === 'active' ? 'pill-live' : 'pill-paused'}`}>{c.status === 'active' ? 'New stories weekly' : 'On pause'}</span>
+              <h3>{c.name}</h3>
+              <p>{c.role}</p>
+              <div class="push"><span class="num">{compact(s.subscribers)}</span> <span class="num-label">subscribers</span></div>
+            </a>
+          );
+        })}
+      </div>
+      <p style="margin-top:28px"><a class="link-arrow" href="/channels">More about each channel</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Starbound originals</span>
+        <h2>Series worth <span class="accent">losing a weekend to</span></h2>
+      </div>
+      <div class="grid grid-4">
+        {seriesData.series.map((s) => (
+          <a class="card series-card" href={s.url} target="_blank" rel="noopener">
+            <div class="thumb"><img src={`https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.remove()" /></div>
+            <div class="body"><h3>{s.title}</h3><span class="muted">{s.meta}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <Stars density="light" />
+    <div class="wrap" style="position:relative">
+      <div class="section-head">
+        <span class="eyebrow">The voices</span>
+        <h2>Meet the <span class="accent">narrators</span></h2>
+        <p class="lede">The people you actually hear. Each one has a playlist of every story they have performed.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        {team.narrators.map((n, i) => (
+          <a class="card patch" href={n.playlist} target="_blank" rel="noopener">
+            <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.name[0]}</div>
+            <h3>{n.name}</h3>
+            <span class="patch-count">{n.stories} stories</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:28px"><a class="link-arrow" href="/team">Meet the whole team</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Membership</span>
+        <h2>Hear every story <span class="accent">first</span></h2>
+        <p class="lede">Members get stories early and keep our writers and narrators paid. Join one channel on YouTube, or get all of Starbound on Patreon.</p>
+      </div>
+      <div class="plans">
+        <div class="card plan">
+          <span class="pill pill-plain">One channel</span>
+          <h3>YouTube membership</h3>
+          <p>Early stories on the channel you pick, right inside YouTube.</p>
+          <div class="push"><a class="btn btn-ghost" href="/join">Choose a channel</a></div>
+        </div>
+        <div class="card plan plan-featured">
+          <span class="plan-flag">Best value</span>
+          <span class="pill pill-plain">Every channel</span>
+          <h3>Patreon</h3>
+          <p>Every story from every channel first, plus written versions and the community.</p>
+          <div class="push"><a class="btn" href="/join"><Icon name="patreon" />See what you get</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow">For brands</span>
+        <h2>Sponsor a story people <span class="accent">finish</span></h2>
+        <p class="lede">{compact(net.periodViews)} views and {compact(net.periodWatchHours)} hours of listening in the last 90 days, read to an audience that trusts the voice in their ears.</p>
+        <div class="btn-row"><a class="btn" href="/sponsors">See our numbers</a></div>
+      </div>
+      <div class="cols-2">
+        <a class="card" href="/careers"><div class="icon-badge"><Icon name="pen" /></div><h3>Write or narrate for us</h3><p>Open roles for writers and narrators.</p></a>
+        <a class="card" href={site.links.shop} target="_blank" rel="noopener"><div class="icon-badge"><Icon name="bag" /></div><h3>Starbound shop</h3><p>Official merch for deathworlders.</p></a>
+      </div>
+    </div>
+  </section>
+</Base>

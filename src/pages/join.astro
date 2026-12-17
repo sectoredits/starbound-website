@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import Icon from '../components/Icon.astro';
+import channels from '../data/channels.json';
+import m from '../data/membership.json';
+---
+<Base title="Become a member" description="Become a Starbound member. Join a single channel on YouTube, or join on Patreon for early access to every story from every Starbound channel, plus written versions and the community.">
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">Membership</span>
+      <h1>Hear every story <span class="accent">first.</span></h1>
+      <p class="lede">Members get new stories before anyone else, and every membership helps pay the writers and narrators who make them. There are two ways to join.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap plans">
+      <article class="card plan">
+        <span class="pill pill-plain">{m.youtube.where}</span>
+        <h3>{m.youtube.name}</h3>
+        <div class="price">{m.youtube.price ? m.youtube.price : <small>One channel. See the current price on YouTube.</small>}</div>
+        <p>{m.youtube.pitch}</p>
+        <ul class="ticks">{m.youtube.perks.map((p) => <li>{p}</li>)}</ul>
+        <div class="push channel-links">
+          <span class="cta-label">Pick your channel</span>
+          {channels.map((c) => (
+            <a class="channel-link" href={c.joinUrl} target="_blank" rel="noopener">
+              <span>{c.name}{c.status === 'paused' ? ' (on pause)' : ''}</span><span>Join &rarr;</span>
+            </a>
+          ))}
+        </div>
+      </article>
+
+      <article class="card plan plan-featured">
+        <span class="plan-flag">Best value</span>
+        <span class="pill pill-plain">{m.patreon.where}</span>
+        <h3>{m.patreon.name}</h3>
+        <div class="price">{m.patreon.price ? m.patreon.price : <small>Every channel. See current tiers on Patreon.</small>}</div>
+        <p>{m.patreon.pitch}</p>
+        <ul class="ticks">{m.patreon.perks.map((p) => <li>{p}</li>)}</ul>
+        <div class="push"><a class="btn" href={m.patreon.url} target="_blank" rel="noopener"><Icon name="patreon" />Join on Patreon</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Side by side</span>
+        <h2>Which one is <span class="accent">for you?</span></h2>
+      </div>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead><tr><th></th><th>YouTube channel membership</th><th>Patreon</th></tr></thead>
+          <tbody>
+            <tr><td>Early stories</td><td>From the one channel you join</td><td>From every Starbound channel</td></tr>
+            <tr><td>Where stories land first</td><td>After Patreon</td><td>Here, before anywhere else</td></tr>
+            <tr><td>Written versions</td><td>Not included</td><td>Included</td></tr>
+            <tr><td>Community</td><td>Member badge in YouTube comments</td><td>Patreon community, with Discord roles when our server launches</td></tr>
+            <tr><td>Best if you</td><td>Follow one channel and want to stay inside YouTube</td><td>Listen across Starbound and want the most for your money</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stack" style="gap:20px;align-items:flex-start">
+      <h2>Not ready to <span class="accent">join?</span></h2>
+      <p class="lede">Subscribing is free and still helps. So does sharing a story with someone who would love it.</p>
+      <div class="btn-row">
+        <a class="btn btn-white" href="https://www.youtube.com/@StarboundHFY?sub_confirmation=1" target="_blank" rel="noopener"><Icon name="youtube" />Subscribe for free</a>
+        <a class="btn btn-ghost" href="/faq">Membership questions</a>
+      </div>
+    </div>
+  </section>
+</Base>
