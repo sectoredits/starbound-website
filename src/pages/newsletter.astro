@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Stars from '../components/Stars.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Platforms from '../components/Platforms.astro';
+import site from '../data/site.json';
+const live = Boolean(site.newsletter.formAction) || import.meta.env.PUBLIC_SHOW_NEWSLETTER === '1';
+---
+<Base title="Newsletter" description="Sign up for the Starbound HFY newsletter: the most popular stories of the week, behind the scenes updates, first news on new projects and channels, and shop discounts.">
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">Newsletter</span>
+      <h1>News from the <span class="accent">crew.</span></h1>
+      <p class="lede">{live ? 'The best stories of the week and everything we are working on, in one email.' : 'Our newsletter is launching soon. Until then, subscribe on YouTube so you never miss a story.'}</p>
+      {!live && <Platforms verb="long" />}
+    </div>
+  </section>
+  <Newsletter compact />
+</Base>

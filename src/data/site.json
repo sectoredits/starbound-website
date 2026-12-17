@@ -21,5 +21,18 @@
     "submitStory": "https://forms.gle/zHsw5UJAHmrLp8qbA",
     "writerApplication": "https://docs.google.com/forms/d/e/1FAIpQLSfefWyLXeKTvoiIIcfL1ogUcDHeN4nOtOnBcWQsfC4oyST3AQ/viewform"
   },
-  "latestUploadsPlaylist": "UUNTwYiVJ6YZoXjV6Wh3Iykw"
+  "latestUploadsPlaylist": "UUNTwYiVJ6YZoXjV6Wh3Iykw",
+  "newsletter": {
+    "_readme": "The signup form only appears on the live site once formAction is set. formAction is the provider's form URL and emailField is the name that provider expects for the email input.",
+    "formAction": "",
+    "emailField": "email_address",
+    "heading": "Get the Starbound newsletter",
+    "pitch": "One email with the best of Starbound, straight from the crew. Free, and you can leave any time.",
+    "perks": [
+      "The most popular stories of the week, so you never miss a great one",
+      "Behind the scenes: what we are making and what is coming next",
+      "First news on big projects, new channels and hiring",
+      "Subscriber-only discounts for the Starbound shop"
+    ]
+  }
 }

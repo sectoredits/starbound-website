@@ -8,7 +8,7 @@ Static site for starboundhfy.com, built with Astro. Pushing to `main` publishes 
 
 ## Where content lives
 Almost every change is a JSON edit in `src/data/`:
-- `site.json`: links (YouTube, Spotify, Apple Podcasts, Patreon, shop) and contact emails.
+- `site.json`: links (YouTube, Spotify, Apple Podcasts, Patreon, shop), contact emails and the newsletter block. The newsletter form only shows once `newsletter.formAction` is set.
 - `stats.json`: all numbers shown on the home, channels and sponsors pages.
 - `channels.json`: channel names, blurbs and status (`active` or `paused`).
 - `team.json`: narrators (name, story count, playlist, optional `photo` and `line`) and writers.

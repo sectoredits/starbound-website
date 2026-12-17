@@ -1,0 +1,29 @@
+---
+// Newsletter signup. Hidden on the live site until site.json has a formAction
+// (PUBLIC_SHOW_NEWSLETTER=1 forces it on, used for design previews).
+import site from '../data/site.json';
+const n = site.newsletter;
+const show = Boolean(n.formAction) || import.meta.env.PUBLIC_SHOW_NEWSLETTER === '1';
+const { compact = false } = Astro.props;
+---
+{show && (
+  <section class="band newsletter" id="newsletter">
+    <div class="wrap split">
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow">Newsletter</span>
+        <h2>{compact ? <>Stay in the <span class="accent">loop</span></> : <>Mission updates, <span class="accent">by email</span></>}</h2>
+        <p class="lede">{n.pitch}</p>
+        <form class="signup" action={n.formAction || '#'} method="post" target="_blank">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" name={n.emailField} placeholder="you@example.com" autocomplete="email" required />
+          <button class="btn" type="submit">Sign me up</button>
+        </form>
+        <p class="source-note">No spam. Unsubscribe with one click.</p>
+      </div>
+      <div class="card">
+        <h3>What you get</h3>
+        <ul class="ticks">{n.perks.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+)}

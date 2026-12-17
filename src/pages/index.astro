@@ -4,6 +4,7 @@ import Stars from '../components/Stars.astro';
 import Horizon from '../components/Horizon.astro';
 import Platforms from '../components/Platforms.astro';
 import Icon from '../components/Icon.astro';
+import Newsletter from '../components/Newsletter.astro';
 import site from '../data/site.json';
 import stats from '../data/stats.json';
 import channels from '../data/channels.json';
@@ -156,6 +157,8 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
       </div>
     </div>
   </section>
+
+  <Newsletter />
 
   <section>
     <Stars density="light" />
