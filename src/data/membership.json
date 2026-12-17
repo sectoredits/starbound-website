@@ -17,9 +17,9 @@
   "patreon": {
     "name": "Starbound on Patreon",
     "where": "All channels, one membership",
-    "price": "From $5",
+    "price": "$12.99",
     "url": "https://www.patreon.com/StarboundHFY",
-    "pitch": "Every Starbound story lands on Patreon first. One membership covers all of our channels, and it starts at less than a single YouTube channel membership.",
+    "pitch": "Every Starbound story lands on Patreon first. One membership gives you early access across all of our channels, with extras you cannot get on YouTube.",
     "perks": [
       "Early access to every story from every Starbound channel",
       "Written versions of the stories to read",
@@ -27,6 +27,7 @@
       "Member roles in our Discord when it launches",
       "Directly pays our writers and narrators"
     ],
-    "priceNote": "a month, for every channel."
+    "priceNote": "a month, for every channel.",
+    "note": "Just want to back the team? The $5 Supporter tier does that, without early access."
   }
 }
