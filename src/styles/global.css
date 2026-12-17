@@ -219,6 +219,16 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 .contact-band h2 { margin-bottom: 14px; }
 .contact-band .lede { color: #dbeafb; margin-inline: auto; }
 .email-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.1rem, 3.4vw, 2.2rem); color: var(--white); text-decoration: none; word-break: break-word; border-bottom: 4px solid var(--sky); }
+.package { gap: 18px; padding: clamp(24px, 3.4vw, 36px); }
+.package h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.package-tag { font-family: var(--font-display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
+.proof { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--space-2); border: 2px solid var(--sky); border-radius: 16px; padding: 18px 20px; }
+.proof .num { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--sky); }
+.proof p { color: var(--white); font-size: 0.95rem; }
+.package .ticks { margin-top: auto; padding-top: 4px; font-size: 0.98rem; }
+.package-open { margin-top: 22px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; border-color: var(--sky); }
+.package-open .stack { flex: 1 1 380px; }
+@media (max-width: 520px) { .proof { grid-template-columns: 1fr; gap: 8px; } }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
 .steps .card::before { counter-increment: step; content: '0' counter(step); font-family: var(--font-display); font-weight: 800; color: var(--sky); font-size: 1.1rem; }
 

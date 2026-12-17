@@ -34,7 +34,8 @@ Do this in the first week of January, April, July and October, or when Ben asks.
 2. From Overview copy views, watch time (hours), subscribers gained and total subscribers. From the Content tab copy "Avg. view duration" and store it in seconds as `avgViewDurationSeconds` (the sponsors page shows the highest of the three channels). From the Audience tab copy the monthly audience. From the public channel page copy lifetime views and video count.
 3. From the main channel's Audience tab copy age, gender, top geographies, device type, watch behaviour (new, casual, regular), watch time from subscribers and the TV co-view rate.
 4. Update `src/data/stats.json`: the numbers, `period.start`, `period.end`, `updated` and `audience.source`.
-5. Build, commit and push. Totals and percentages on the pages are calculated from this file.
+5. Update `showcase` in `stats.json` (proof points for the sponsorship packages): series and film view counts from the public YouTube pages, average percentage viewed from Studio's Advanced mode, and intro retention from the Content tab.
+6. Build, commit and push. Totals and percentages on the pages are calculated from this file.
 
 ## SEO
 - Each page sets its own title and description through `Base.astro`, which also outputs canonical URLs, Open Graph tags and Organization, WebSite and FAQ structured data.

@@ -140,5 +140,31 @@
     ],
     "watchTimeFromSubscribersPct": 72.5,
     "tvCoViewRate": 1.33
+  },
+  "showcase": {
+    "_readme": "Proof points for the sponsorship packages on /sponsors. Public view counts come from the YouTube playlist and video pages; percentages come from YouTube Studio (Advanced mode, average percentage viewed, 90 days; Content tab, key moments for audience retention). Refresh with the quarterly stats.",
+    "checked": "2026-12-17",
+    "introRetentionPct": 81,
+    "avgPercentViewed": 43.2,
+    "topStoryPercentViewed": 51.8,
+    "typicalStoryMinutes": 40,
+    "series": {
+      "title": "Frairen & Rimiki",
+      "views": 3003000,
+      "episodes": 33,
+      "seasonOneEpisodes": 23,
+      "seasonOneAvgViews": 120000,
+      "biggestEpisodeViews": 418652
+    },
+    "secondSeries": {
+      "title": "Sunspire Academy",
+      "views": 650000,
+      "episodes": 10
+    },
+    "film": {
+      "title": "Earth's First Stardestroyer",
+      "views": 334268,
+      "minutes": 34
+    }
   }
 }

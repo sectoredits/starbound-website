@@ -32,7 +32,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
             <h3 style="font-size:1.5rem">{n.name}</h3>
             <span class="patch-count">Narrator</span>
             {n.line && <p>{n.line}</p>}
-            {n.playlist && <div class="push"><a class="btn btn-ghost btn-sm" href={n.playlist} target="_blank" rel="noopener"><Icon name="youtube" />Hear {n.name}</a></div>}
+            {n.playlist && <div class="push"><a class="btn btn-youtube btn-sm" href={n.playlist} target="_blank" rel="noopener" aria-label={`Listen to ${n.name} on YouTube`}><Icon name="youtube" />Listen</a></div>}
           </article>
         ))}
       </div>
