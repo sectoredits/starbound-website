@@ -1,5 +1,5 @@
 {
-  "_readme": "Membership options shown on /join. Leave a price empty to show 'See current price' instead.",
+  "_readme": "Membership options shown on /join. Leave a price empty to show 'See current price' instead. patreon.url is Patreon's 'Choose your membership' tiers page; the free-join button uses the main Patreon page from site.json because Patreon has no direct free sign-up link.",
   "youtube": {
     "name": "Channel membership",
     "where": "On YouTube",
@@ -18,7 +18,7 @@
     "name": "Starbound on Patreon",
     "where": "All channels, one membership",
     "price": "$12.99",
-    "url": "https://www.patreon.com/StarboundHFY/membership",
+    "url": "https://www.patreon.com/StarboundHFY/join",
     "pitch": "Every Starbound story lands on Patreon first. One membership gives you early access across all of our channels, with extras you cannot get on YouTube.",
     "perks": [
       "Early access to every story from every Starbound channel",
