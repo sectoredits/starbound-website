@@ -74,7 +74,10 @@ section { padding-block: clamp(56px, 9vw, 110px); position: relative; }
 .btn-youtube { --bg: #ff0033; --fg: #ffffff; --shadow: #8c001c; }
 .btn-spotify { --bg: #1ed760; --fg: #101428; --shadow: #0e7a35; }
 .btn-sm { padding: 10px 18px; font-size: 0.74rem; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 18px 16px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 18px 16px; align-items: center; }
+.rating { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 700; font-size: 0.95rem; color: var(--white); white-space: nowrap; }
+.rating b { font-family: var(--font-display); font-size: 1.05rem; }
+.rating-star { color: #f5c542; font-size: 1.15rem; }
 .link-arrow { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
 .link-arrow::after { content: '\2192'; transition: transform 0.15s; }
 .link-arrow:hover::after { transform: translateX(4px); }
