@@ -10,16 +10,16 @@ const { compact = false } = Astro.props;
   <section class="band newsletter" id="newsletter">
     <div class="wrap split">
       <div class="stack" style="gap:20px">
-        <span class="eyebrow">Newsletter</span>
+        <span class="eyebrow">Free newsletter</span>
         <h2>{compact ? <>Stay in the <span class="accent">loop</span></> : <>Mission updates, <span class="accent">by email</span></>}</h2>
         <p class="lede">{n.pitch}</p>
         <form class="signup" action={n.formAction || '#'} method="post" target="_blank">
           <label class="sr-only" for="newsletter-email">Email address</label>
           <input id="newsletter-email" type="email" name={n.emailField} placeholder="you@example.com" autocomplete="email" required />
-          <button class="btn" type="submit">Sign me up</button>
+          <button class="btn" type="submit">Sign up free</button>
         </form>
         <p class="signup-msg" role="status" aria-live="polite"></p>
-        <p class="source-note">No spam. Unsubscribe with one click.</p>
+        <p class="source-note">Always free. No spam. Unsubscribe with one click.</p>
       </div>
       <div class="card">
         <h3>What you get</h3>

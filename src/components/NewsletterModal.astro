@@ -9,17 +9,17 @@ const show = Boolean(n.formAction) || import.meta.env.PUBLIC_SHOW_NEWSLETTER ===
   <dialog class="modal" id="mission-updates" aria-labelledby="mission-updates-title">
     <button class="modal-close" type="button" aria-label="Close" data-close-newsletter>&times;</button>
     <div class="stack" style="gap:18px">
-      <span class="eyebrow">Newsletter</span>
+      <span class="eyebrow">Free newsletter</span>
       <h2 id="mission-updates-title">Get mission <span class="accent">updates</span></h2>
       <p>{n.pitch}</p>
       <ul class="ticks">{n.perks.map((p) => <li>{p}</li>)}</ul>
       <form class="signup" action={n.formAction || '#'} method="post" target="_blank">
         <label class="sr-only" for="modal-email">Email address</label>
         <input id="modal-email" type="email" name={n.emailField} placeholder="you@example.com" autocomplete="email" required />
-        <button class="btn" type="submit">Sign me up</button>
+        <button class="btn" type="submit">Sign up free</button>
       </form>
       <p class="signup-msg" role="status" aria-live="polite"></p>
-      <p class="source-note">No spam. Unsubscribe with one click.</p>
+      <p class="source-note">Always free. No spam. Unsubscribe with one click.</p>
     </div>
   </dialog>
 )}
