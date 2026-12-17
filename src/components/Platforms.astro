@@ -1,14 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import site from '../data/site.json';
-const { verb = 'short', size = '', rating = false } = Astro.props;
-const stars = rating && site.links.spotify && site.spotifyRating && site.spotifyRating.stars;
+const { verb = 'short', size = '' } = Astro.props;
 const sm = size === 'sm' ? ' btn-sm' : '';
 // A platform button only shows when its link is set in src/data/site.json.
 ---
 <div class="btn-row">
   <a class={`btn btn-youtube${sm}`} href={site.links.youtube} target="_blank" rel="noopener"><Icon name="youtube" />{verb === 'long' ? 'Watch on YouTube' : 'YouTube'}</a>
   {site.links.spotify && <a class={`btn btn-spotify${sm}`} href={site.links.spotify} target="_blank" rel="noopener"><Icon name="spotify" />{verb === 'long' ? 'Listen on Spotify' : 'Spotify'}</a>}
-  {stars ? <span class="rating" aria-label={`Rated ${stars} out of 5 on Spotify`}><span class="rating-star" aria-hidden="true">&#9733;</span><b>{stars}</b> stars on Spotify</span> : null}
   {site.links.applePodcasts && <a class={`btn btn-white${sm}`} href={site.links.applePodcasts} target="_blank" rel="noopener"><Icon name="podcast" />Apple Podcasts</a>}
 </div>

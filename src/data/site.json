@@ -51,11 +51,5 @@
       "VoiceOgre"
     ],
     "writer": "DumpstrFyre"
-  },
-  "spotifyRating": {
-    "_readme": "Shown beside the Listen on Spotify button on the home page. Copy the figure from the Spotify show page. Set stars to 0 to hide it.",
-    "stars": 4.6,
-    "ratings": 67,
-    "checked": "2026-12-17"
   }
 }
