@@ -9,7 +9,7 @@ import seriesData from '../data/series.json';
 import { compact } from '../lib/format.js';
 const year = (iso) => iso.slice(0, 4);
 ---
-<Base title="Our channels" description="The Starbound network: Starbound HFY, Starbound HFY 2 and Starbound Tales. Original human-written, human-narrated HFY stories on YouTube, Spotify and Apple Podcasts.">
+<Base title="Our channels" description="The Starbound network: Starbound HFY, Starbound HFY 2 and Starbound Tales. Original human-written, human-narrated HFY stories on YouTube and Spotify.">
   <section class="page-hero">
     <Stars density="light" />
     <div class="wrap stack">
@@ -33,7 +33,7 @@ const year = (iso) => iso.slice(0, 4);
                 <p style="font-size:1.08rem;max-width:56ch">{c.blurb}</p>
                 <div class="btn-row" style="margin-top:10px">
                   <a class="btn" href={c.url} target="_blank" rel="noopener"><Icon name="youtube" />Watch {c.name}</a>
-                  <a class="btn btn-ghost" href={c.joinUrl} target="_blank" rel="noopener">Join this channel</a>
+                  {c.joinUrl && <a class="btn btn-ghost" href={c.joinUrl} target="_blank" rel="noopener">Join this channel</a>}
                 </div>
               </div>
               <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px">

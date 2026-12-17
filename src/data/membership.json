@@ -3,26 +3,30 @@
   "youtube": {
     "name": "Channel membership",
     "where": "On YouTube",
-    "price": "",
+    "price": "US$5.99",
     "pitch": "Pick the one channel you care about and get its stories early, right where you already watch.",
     "perks": [
       "Early access to new stories on that channel",
-      "Member badge next to your name in comments",
-      "Pay through your YouTube account"
-    ]
+      "Members-only videos",
+      "Loyalty badge next to your name, plus custom emoji",
+      "Priority replies to your comments"
+    ],
+    "priceNote": "a month, per channel. Price varies by country.",
+    "note": "Starbound HFY 2 does not offer YouTube memberships yet. Its early stories are on Patreon."
   },
   "patreon": {
     "name": "Starbound on Patreon",
     "where": "All channels, one membership",
-    "price": "",
+    "price": "From $5",
     "url": "https://www.patreon.com/StarboundHFY",
-    "pitch": "Every Starbound story lands on Patreon first. One membership covers all of our channels and costs less than joining each one separately.",
+    "pitch": "Every Starbound story lands on Patreon first. One membership covers all of our channels, and it starts at less than a single YouTube channel membership.",
     "perks": [
       "Early access to every story from every Starbound channel",
       "Written versions of the stories to read",
       "The Starbound community, with member posts and updates",
       "Member roles in our Discord when it launches",
       "Directly pays our writers and narrators"
-    ]
+    ],
+    "priceNote": "a month, for every channel."
   }
 }

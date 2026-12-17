@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
           <li><a href={site.links.youtube2} target="_blank" rel="noopener">Starbound HFY 2</a></li>
           <li><a href={site.links.youtubeTales} target="_blank" rel="noopener">Starbound Tales</a></li>
           <li><a href={site.links.spotify} target="_blank" rel="noopener">Spotify</a></li>
-          <li><a href={site.links.applePodcasts} target="_blank" rel="noopener">Apple Podcasts</a></li>
+          {site.links.applePodcasts && <li><a href={site.links.applePodcasts} target="_blank" rel="noopener">Apple Podcasts</a></li>}
         </ul>
       </div>
       <div>

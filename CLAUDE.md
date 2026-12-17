@@ -1,6 +1,6 @@
 # Starbound HFY website
 
-Static site for starboundhfy.com, built with Astro. Pushing to `main` publishes the site (the host rebuilds on every push).
+Static site for starboundhfy.com, built with Astro. Pushing to `main` publishes the site: the `Deploy site` GitHub Action builds it and deploys to GitHub Pages. The custom domain is set in `public/CNAME`.
 
 ## Commands
 - `npm install`, then `npm run dev` (local preview) or `npm run build` (output in `dist/`).
@@ -22,7 +22,8 @@ Pages are in `src/pages/`, shared pieces in `src/components/`, all styling in `s
 ## House rules
 - Brand spelling is "Starbound". Tagline: "Stories read by humans, not machines."
 - No em dashes in copy.
-- Never publish revenue figures.
+- Never publish revenue figures, member counts or anyone's real name. Team members appear under the public name they are known by.
+- A platform button (Spotify, Apple Podcasts) only shows when its link in `site.json` is not empty.
 - Colours: space #101428, sky #75bcfe, sea #0b69af, land #72b13f, white #efefef.
 
 ## Quarterly stats refresh

@@ -12,7 +12,7 @@
   {
     "group": "Watching and listening",
     "items": [
-      { "q": "Where can I listen?", "a": "On YouTube, Spotify and Apple Podcasts. YouTube has everything, including series playlists and animated films. Spotify and Apple Podcasts are best for listening on the go." },
+      { "q": "Where can I listen?", "a": "On YouTube and Spotify. YouTube has everything, including series playlists and animated films. Spotify is best for listening on the go, and Apple Podcasts is coming soon." },
       { "q": "What is the difference between your channels?", "a": "Starbound HFY is the main channel. Starbound HFY 2 is a second feed of HFY stories from the same team. Starbound Tales tells the warmer, more romantic side of HFY and is currently on pause." },
       { "q": "Can I use your stories or audio in my own videos?", "a": "No. Our stories and recordings are original copyrighted work and cannot be reuploaded or reused without written permission." }
     ]
@@ -20,8 +20,8 @@
   {
     "group": "Membership",
     "items": [
-      { "q": "What do members get?", "a": "Early access to stories. YouTube channel members get early stories on the channel they join. Patreon members get every story from every channel first, plus written versions and access to the community." },
-      { "q": "Should I join on YouTube or Patreon?", "a": "If you only follow one channel and want everything inside YouTube, a channel membership is the simple choice. If you listen across Starbound, Patreon covers all channels in one membership and comes with more extras." },
+      { "q": "What do members get?", "a": "Early access to stories. YouTube channel members get early stories, members-only videos, a loyalty badge and custom emoji on the channel they join. Patreon members get every story from every channel first, plus written versions and access to the community." },
+      { "q": "Should I join on YouTube or Patreon?", "a": "If you only follow one channel and want everything inside YouTube, a channel membership is the simple choice. If you listen across Starbound, Patreon covers all channels in one membership, gets stories first and comes with more extras." },
       { "q": "Where does my membership money go?", "a": "To the people who make the stories. Memberships help us pay our writers and narrators." }
     ]
   },

@@ -10,4 +10,4 @@ npm run dev
 npm run build
 ```
 
-Hosting: any static host that builds from this repo. Build command `npm run build`, output directory `dist`.
+Hosting: GitHub Pages. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it.

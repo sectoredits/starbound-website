@@ -22,7 +22,7 @@ const org = {
   logo: new URL('/img/logo.png', Astro.site).href,
   description: site.description,
   email: site.emails.sponsors,
-  sameAs: [site.links.youtube, site.links.youtube2, site.links.youtubeTales, site.links.spotify, site.links.patreon, site.links.shop],
+  sameAs: [site.links.youtube, site.links.youtube2, site.links.youtubeTales, site.links.spotify, site.links.applePodcasts, site.links.patreon, site.links.shop].filter(Boolean),
 };
 const website = {
   '@context': 'https://schema.org',

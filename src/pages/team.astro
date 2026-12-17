@@ -4,7 +4,7 @@ import Stars from '../components/Stars.astro';
 import Icon from '../components/Icon.astro';
 import team from '../data/team.json';
 const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
-const totalStories = team.narrators.reduce((a, n) => a + n.stories, 0);
+const totalStories = team.narrators.reduce((a, n) => a + (n.stories || 0), 0);
 ---
 <Base title="Meet the team" description="Meet the human narrators and writers behind Starbound HFY. Real voices and real writers behind every story.">
   <section class="page-hero">
@@ -30,9 +30,9 @@ const totalStories = team.narrators.reduce((a, n) => a + n.stories, 0);
               {n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" /> : n.name[0]}
             </div>
             <h3 style="font-size:1.5rem">{n.name}</h3>
-            <span class="patch-count">Narrator · {n.stories} stories</span>
+            <span class="patch-count">{n.stories ? `Narrator · ${n.stories} stories` : `Narrator · ${n.channel || 'Starbound'}`}</span>
             {n.line && <p>{n.line}</p>}
-            <div class="push"><a class="btn btn-ghost btn-sm" href={n.playlist} target="_blank" rel="noopener"><Icon name="youtube" />Hear {n.name}</a></div>
+            {n.playlist && <div class="push"><a class="btn btn-ghost btn-sm" href={n.playlist} target="_blank" rel="noopener"><Icon name="youtube" />Hear {n.name}</a></div>}
           </article>
         ))}
       </div>
@@ -47,7 +47,7 @@ const totalStories = team.narrators.reduce((a, n) => a + n.stories, 0);
         <p class="lede">Every story starts as a blank page and a person with an idea. Our writers pitch, draft and revise each story before it ever reaches a microphone.</p>
       </div>
       {team.writers.length > 0 ? (
-        <div class="grid grid-4">
+        <div class="grid grid-3">
           {team.writers.map((w) => (
             <article class="card">
               <div class="icon-badge"><Icon name="pen" /></div>

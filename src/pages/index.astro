@@ -14,7 +14,7 @@ import { compact, networkTotals } from '../lib/format.js';
 const net = networkTotals(stats);
 const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72b13f'];
 ---
-<Base description="Starbound HFY is a storytelling network on YouTube. Original HFY sci-fi stories written and narrated by real people. Watch on YouTube or listen on Spotify and Apple Podcasts.">
+<Base description="Starbound HFY is a storytelling network on YouTube. Original HFY sci-fi stories written and narrated by real people. Watch on YouTube or listen on Spotify.">
   <section class="hero">
     <Stars />
     <div class="wrap hero-grid">
@@ -50,7 +50,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <p class="lede">HFY means Humanity, F*** Yeah. It would be strange to hand stories about human brilliance to a machine, so we never do.</p>
       </div>
       <div class="cols-3">
-        <div class="card"><div class="icon-badge"><Icon name="pen" /></div><h3>Written by writers</h3><p>Every story is an original, written for Starbound by our own team. Nothing scraped, nothing generated.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="pen" /></div><h3>Written by writers</h3><p>Every story is an original, written for Starbound by our own team of writers.</p></div>
         <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Voiced by narrators</h3><p>Real performers with real range. Find a voice you love and follow their playlist.</p></div>
         <div class="card"><div class="icon-badge"><Icon name="human" /></div><h3>Paid for by listeners</h3><p>Memberships go to the writers and narrators who make the stories you hear.</p></div>
       </div>
@@ -120,7 +120,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <p class="lede">The people you actually hear. Each one has a playlist of every story they have performed.</p>
       </div>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-        {team.narrators.map((n, i) => (
+        {team.narrators.filter((n) => n.playlist).map((n, i) => (
           <a class="card patch" href={n.playlist} target="_blank" rel="noopener">
             <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.name[0]}</div>
             <h3>{n.name}</h3>
@@ -143,7 +143,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <div class="card plan">
           <span class="pill pill-plain">One channel</span>
           <h3>YouTube membership</h3>
-          <p>Early stories on the channel you pick, right inside YouTube.</p>
+          <p>Early stories and members-only videos on the channel you pick, right inside YouTube.</p>
           <div class="push"><a class="btn btn-ghost" href="/join">Choose a channel</a></div>
         </div>
         <div class="card plan plan-featured">

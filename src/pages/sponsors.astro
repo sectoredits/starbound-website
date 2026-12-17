@@ -61,7 +61,7 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
       </div>
       <div class="cols-2">
         <div class="card"><div class="icon-badge"><Icon name="clock" /></div><h3>Long, lean-back listening</h3><p>Stories run 30 to 50 minutes and viewers spend about {net.avgViewMinutes} minutes per view. People listen while they work, drive and wind down, the same way they listen to podcasts.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Read by a real narrator</h3><p>Your integration is performed by the human narrator of that story. No synthetic voices anywhere on the network, which is exactly why this audience chose us.</p></div>
+        <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Read by a real narrator</h3><p>Your integration is performed by the human narrator of that story. No synthetic narration, which is exactly why this audience chose us.</p></div>
         <div class="card"><div class="icon-badge"><Icon name="repeat" /></div><h3>They come back</h3><p>{Math.floor(regular)}% of our monthly audience are regular viewers, and subscribers account for {Math.floor(a.watchTimeFromSubscribersPct)}% of watch time on the main channel.</p></div>
         <div class="card"><div class="icon-badge"><Icon name="shield" /></div><h3>Brand-safe fiction</h3><p>Original science fiction with no news, politics or controversy. Every script is written and edited in house before it is recorded.</p></div>
       </div>
@@ -110,7 +110,7 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
           </tbody>
         </table>
       </div>
-      <p class="source-note" style="margin-top:18px">Stories are also published as a podcast on Spotify and Apple Podcasts.</p>
+      <p class="source-note" style="margin-top:18px">Stories are also published as a podcast on Spotify{site.links.applePodcasts ? ' and Apple Podcasts' : ''}.</p>
     </div>
   </section>
 
