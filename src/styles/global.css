@@ -229,8 +229,8 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 .proof .num { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--sky); }
 .proof p { color: var(--white); font-size: 0.95rem; }
 .package .ticks { margin-top: auto; padding-top: 4px; font-size: 0.98rem; }
-.package-open { margin-top: 22px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; border-color: var(--sky); }
-.package-open .stack { flex: 1 1 380px; }
+.package-open { border-color: var(--sky); justify-content: center; }
+.package-open .email-big { align-self: flex-start; font-size: clamp(1rem, 2.1vw, 1.45rem); margin-top: 6px; }
 @media (max-width: 520px) { .proof { grid-template-columns: 1fr; gap: 8px; } }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
 .steps .card::before { counter-increment: step; content: '0' counter(step); font-family: var(--font-display); font-weight: 800; color: var(--sky); font-size: 1.1rem; }

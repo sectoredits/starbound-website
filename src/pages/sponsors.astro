@@ -25,7 +25,6 @@ const returningViewers = Math.floor((mainStats.monthlyAudience * (100 - newViewe
 const bestChannel = channels.find((c) => stats.channels[c.id].avgViewDurationSeconds === net.bestViewDurationSeconds) || main;
 const viewMinutes = Math.floor(net.bestViewDurationSeconds / 60);
 const sc = stats.showcase;
-const film = site.featuredFilm;
 const tv = a.devices.find((d) => d.label === 'TV').pct;
 const male = a.gender.find((g) => g.label === 'Male').pct;
 const periodText = `${fmtDate(stats.period.start)} to ${fmtDate(stats.period.end)}`;
@@ -134,7 +133,7 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
       <div class="section-head">
         <span class="eyebrow">Ways to work together</span>
         <h2>Sponsorship <span class="accent">packages</span></h2>
-        <p class="lede">Four ways to put your brand in front of our audience, from a quick intro read to a film made with you. Mix them, or use them as a starting point.</p>
+        <p class="lede">Three ways to put your brand in front of our audience, from a quick intro read to a whole series built around you. Mix them, or use them as a starting point.</p>
       </div>
       <div class="cols-2 packages">
         <article class="card package">
@@ -149,18 +148,18 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
           </ul>
         </article>
         <article class="card package">
-          <span class="package-tag">Package 2 · Creative</span>
-          <h3>The in-story integration</h3>
-          <p>Your product written into the story itself. The crew runs on your coffee, your gadget saves the mission, your name is the running joke on the bridge. Our writers build it in so it feels like part of the world.</p>
+          <span class="package-tag">Package 2 · Sponsor a story</span>
+          <h3>The sponsored story</h3>
+          <p>Sponsor a single story, written around your product from the first line. The crew runs on your coffee, your gadget saves the mission, your name is the running joke on the bridge. One complete standalone story where your brand is part of the world.</p>
           <div class="proof"><div class="num">{Math.floor(sc.avgPercentViewed)}%</div><p>of every story is watched on average, about {viewMinutes} minutes of a {sc.typicalStoryMinutes} minute story. Our strongest stories hold more than half, so viewers catch every mention and Easter egg.</p></div>
           <ul class="ticks">
+            <li>One full story, 30 to 50 minutes, built around your brand</li>
             <li>Several natural mentions instead of one ad break</li>
             <li>Written by our writers, performed by our narrators</li>
-            <li>Can be paired with an intro read</li>
           </ul>
         </article>
         <article class="card package">
-          <span class="package-tag">Package 3 · Own a series</span>
+          <span class="package-tag">Package 3 · The big one</span>
           <h3>The series sponsorship</h3>
           <p>An original series built around your brand, with recurring characters, jokes and references to your product, and your name on every episode. Fans come back episode after episode, and so does your message.</p>
           <div class="proof"><div class="num">{compact(sc.series.views)}</div><p>views for {sc.series.title} across {sc.series.episodes} episodes. Season one averaged {compact(sc.series.seasonOneAvgViews)} views an episode and its biggest episode reached {compact(sc.series.biggestEpisodeViews)}. {sc.secondSeries.title} added {compact(sc.secondSeries.views)} views in {sc.secondSeries.episodes} episodes.</p></div>
@@ -170,26 +169,13 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
             <li>A complete omnibus edition when the series ends</li>
           </ul>
         </article>
-        <article class="card package">
-          <span class="package-tag">Package 4 · The big one</span>
-          <h3>The animated film</h3>
-          <p>Present a Starbound animated film: a full-cast event release with your brand in the opening titles and, where it fits, in the film itself. Our latest, {film.title}, runs {film.runtime} with a cast of {film.cast.length} narrators.</p>
-          <div class="proof"><div class="num">{compact(sc.film.views)}</div><p>views for our first animated film, {sc.film.title}.</p></div>
-          <ul class="ticks">
-            <li>"Presented by" title card and credits</li>
-            <li>Featured on our home page and across the network</li>
-            <li>A release our audience treats as an event</li>
-          </ul>
-        </article>
-      </div>
-      <article class="card package package-open">
-        <div class="stack" style="gap:10px">
+        <article class="card package package-open">
           <span class="package-tag">Something else in mind?</span>
           <h3>Let's build it together</h3>
-          <p>Have a specific idea, a launch date to hit, or just want to brainstorm? Tell us what you are trying to achieve and we will come back with a plan.</p>
-        </div>
-        <a class="email-big" href={mail}>{site.emails.sponsors}</a>
-      </article>
+          <p>Have a specific idea, a launch date to hit, or just want to brainstorm? Tell us what you are trying to achieve and we will come back with a plan. Email us at:</p>
+          <a class="email-big" href={mail}>{site.emails.sponsors}</a>
+        </article>
+      </div>
       <p class="source-note" style="margin-top:22px">Source: public YouTube view counts and YouTube Analytics for {main.name}, checked {fmtDate(sc.checked)}.</p>
     </div>
   </section>
