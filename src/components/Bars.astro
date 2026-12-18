@@ -1,11 +1,13 @@
 ---
-// Horizontal bars with the value printed on every row. Rows flagged in `highlight` are drawn in white.
-const { rows, highlight = [] } = Astro.props;
+// Horizontal bars with the value printed on every row. Rows flagged in `highlight` are drawn in sky blue,
+// the rest in white. With no `highlight`, the biggest row is highlighted.
+const { rows, highlight } = Astro.props;
 const max = Math.max(...rows.map((r) => r.pct));
+const hi = highlight && highlight.length ? highlight : rows.filter((r) => r.pct === max).map((r) => r.label);
 ---
 <div class="bars">
   {rows.map((r) => (
-    <div class={`bar-row ${highlight.includes(r.label) ? 'hi' : ''}`}>
+    <div class={`bar-row ${hi.includes(r.label) ? 'hi' : ''}`}>
       <span>{r.label}</span>
       <div class="bar-track"><div class="bar-fill" style={`width:${(r.pct / max) * 100}%`} /></div>
       <b>{r.pct}%</b>
