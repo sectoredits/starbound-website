@@ -119,7 +119,7 @@ section { padding-block: clamp(56px, 9vw, 110px); position: relative; }
 .horizon { overflow: hidden; position: relative; z-index: 1; margin-top: clamp(30px, 5vw, 60px); height: clamp(150px, 20vw, 250px); }
 .horizon svg { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: max(1500px, 100vw); height: auto; max-width: none; }
 .hero-stats { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding-bottom: 22px; }
-.hero-stats ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.hero-stats ul { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
 .hero-stats li { background: var(--space); border: 3px solid var(--space); box-shadow: 0 0 0 2px var(--sky); border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 0.92rem; display: inline-flex; gap: 8px; align-items: baseline; }
 .hero-stats b { font-family: var(--font-display); font-size: 1.02rem; color: var(--sky); font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
@@ -329,7 +329,6 @@ details.faq p { padding: 0 22px 22px; color: var(--muted); max-width: 70ch; }
   .hero { padding-top: 28px; }
   .hero-logo { width: 150px; }
   .hero-copy { gap: 20px; }
-  .hero-stats ul { margin-inline: auto; }
   .film .player { margin-bottom: 10px; }
 
   /* Icon cards: badge on the left, text beside it */
