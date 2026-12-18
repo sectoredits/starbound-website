@@ -36,13 +36,13 @@ const male = a.gender.find((g) => g.label === 'Male').pct;
       <span class="eyebrow">Sponsorship</span>
       <h1>An audience that stays for the <span class="accent">whole story.</span></h1>
       <p class="lede">Starbound is a network of human-written, human-narrated sci-fi channels. Our listeners settle in for long stories, and your message is read by a voice they already trust.</p>
-      <div class="contact-card">
+      <div class="btn-row">
+        <a class="btn" href="#packages">See the packages</a>
+        <a class="btn btn-ghost" href="#numbers">See the numbers</a>
+      </div>
+      <div class="contact-line">
         <span class="cta-label">To sponsor Starbound, email</span>
         <EmailCopy email={site.emails.sponsors} />
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-ghost" href="#numbers">See the numbers</a>
-        <a class="btn btn-ghost" href="#packages">See the packages</a>
       </div>
     </div>
   </section>

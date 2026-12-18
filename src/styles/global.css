@@ -234,7 +234,9 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 .package-open .email-copy .email-big { font-size: clamp(0.9rem, 2vw, 1.3rem); }
 .email-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 .email-copy .email-big { user-select: all; font-size: clamp(0.9rem, 4vw, 2.1rem); }
-.contact-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; background: var(--space-2); border: 2px solid var(--sky); border-radius: var(--radius); padding: 22px 26px; max-width: 100%; align-self: flex-start; }
+.contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 6px; }
+.contact-line .email-copy { gap: 10px 14px; }
+.contact-line .email-copy .email-big { font-size: clamp(0.9rem, 3.6vw, 1.15rem); border-bottom-width: 3px; }
 .contact-band .email-copy { justify-content: center; }
 @media (max-width: 520px) { .proof { grid-template-columns: 1fr; gap: 8px; } }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
