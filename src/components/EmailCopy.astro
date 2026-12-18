@@ -1,0 +1,8 @@
+---
+// An email address shown as plain text with a copy button. No mailto link, so nothing pops up.
+const { email, label = 'Copy email' } = Astro.props;
+---
+<span class="email-copy">
+  <span class="email-big">{email}</span>
+  <button class="btn btn-sm btn-ghost" type="button" data-copy={email} data-copy-label={label}>{label}</button>
+</span>

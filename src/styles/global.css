@@ -227,8 +227,15 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 .proof .num { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--sky); }
 .proof p { color: var(--white); font-size: 0.95rem; }
 .package .ticks { margin-top: auto; padding-top: 4px; font-size: 0.98rem; }
-.package-open { border-color: var(--sky); justify-content: center; }
-.package-open .email-big { align-self: flex-start; font-size: clamp(1rem, 2.1vw, 1.45rem); margin-top: 6px; }
+.cols-3.packages .proof { grid-template-columns: 1fr; gap: 8px; }
+@media (max-width: 900px) { .cols-3.packages { grid-template-columns: minmax(0, 1fr); } }
+.package-open { margin-top: 20px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 36px; padding: 22px 28px; border-color: var(--sky); }
+.package-open .stack { flex: 1 1 320px; }
+.package-open .email-copy .email-big { font-size: clamp(0.9rem, 2vw, 1.3rem); }
+.email-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.email-copy .email-big { user-select: all; font-size: clamp(0.9rem, 4vw, 2.1rem); }
+.contact-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; background: var(--space-2); border: 2px solid var(--sky); border-radius: var(--radius); padding: 22px 26px; max-width: 100%; align-self: flex-start; }
+.contact-band .email-copy { justify-content: center; }
 @media (max-width: 520px) { .proof { grid-template-columns: 1fr; gap: 8px; } }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
 .steps .card::before { counter-increment: step; content: '0' counter(step); font-family: var(--font-display); font-weight: 800; color: var(--sky); font-size: 1.1rem; }

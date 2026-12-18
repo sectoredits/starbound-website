@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Stars from '../components/Stars.astro';
 import Icon from '../components/Icon.astro';
 import Bars from '../components/Bars.astro';
+import EmailCopy from '../components/EmailCopy.astro';
 import site from '../data/site.json';
 import stats from '../data/stats.json';
 import channels from '../data/channels.json';
@@ -27,7 +28,6 @@ const viewMinutes = Math.floor(net.bestViewDurationSeconds / 60);
 const sc = stats.showcase;
 const tv = a.devices.find((d) => d.label === 'TV').pct;
 const male = a.gender.find((g) => g.label === 'Male').pct;
-const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Sponsoring Starbound HFY')}`;
 ---
 <Base title="Sponsor Starbound HFY" description={`Sponsor Starbound HFY: ${compact(net.periodViews)} views and ${compact(net.periodWatchMinutes)} minutes of watch time in the last 90 days, ${compact(net.subscribers)} subscribers, and host-read integrations by human narrators. Contact ${site.emails.sponsors}.`}>
   <section class="page-hero deck-hero">
@@ -36,12 +36,14 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
       <span class="eyebrow">Sponsorship</span>
       <h1>An audience that stays for the <span class="accent">whole story.</span></h1>
       <p class="lede">Starbound is a network of human-written, human-narrated sci-fi channels. Our listeners settle in for long stories, and your message is read by a voice they already trust.</p>
+      <div class="contact-card">
+        <span class="cta-label">To sponsor Starbound, email</span>
+        <EmailCopy email={site.emails.sponsors} />
+      </div>
       <div class="btn-row">
-        <a class="btn" href={mail}>Start a conversation</a>
         <a class="btn btn-ghost" href="#numbers">See the numbers</a>
         <a class="btn btn-ghost" href="#packages">See the packages</a>
       </div>
-      <p class="muted">Or email us directly at <a href={mail}>{site.emails.sponsors}</a></p>
     </div>
   </section>
 
@@ -134,7 +136,7 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
         <h2>Sponsorship <span class="accent">packages</span></h2>
         <p class="lede">Three ways to put your brand in front of our audience, from a quick intro read to a whole series built around you. Mix them, or use them as a starting point.</p>
       </div>
-      <div class="cols-2 packages">
+      <div class="cols-3 packages">
         <article class="card package">
           <span class="package-tag">Package 1 · Quick and easy</span>
           <h3>The intro read</h3>
@@ -168,13 +170,14 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
             <li>A complete omnibus edition when the series ends</li>
           </ul>
         </article>
-        <article class="card package package-open">
-          <span class="package-tag">Something else in mind?</span>
-          <h3>Let's build it together</h3>
-          <p>Have a specific idea, a launch date to hit, or just want to brainstorm? Tell us what you are trying to achieve and we will come back with a plan. Email us at:</p>
-          <a class="email-big" href={mail}>{site.emails.sponsors}</a>
-        </article>
       </div>
+      <article class="card package-open">
+        <div class="stack" style="gap:6px">
+          <span class="package-tag">Something else in mind?</span>
+          <p>Have a specific idea or want to brainstorm? Tell us what you are trying to achieve and we will come back with a plan.</p>
+        </div>
+        <EmailCopy email={site.emails.sponsors} />
+      </article>
       <p class="source-note" style="margin-top:22px">Source: public YouTube view counts and YouTube Analytics for {main.name}, checked {fmtDate(sc.checked)}.</p>
     </div>
   </section>
@@ -183,7 +186,30 @@ const mail = `mailto:${site.emails.sponsors}?subject=${encodeURIComponent('Spons
     <div class="wrap stack" style="align-items:center;gap:20px">
       <h2>Let's tell your story</h2>
       <p class="lede">Email us with your brand, timing and goals. We reply to every sponsorship enquiry.</p>
-      <a class="email-big" href={mail}>{site.emails.sponsors}</a>
+      <EmailCopy email={site.emails.sponsors} />
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-copy]') : null;
+        if (!b) return;
+        var done = function () {
+          b.textContent = 'Copied';
+          setTimeout(function () { b.textContent = b.getAttribute('data-copy-label'); }, 2000);
+        };
+        var text = b.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var r = document.createRange();
+          r.selectNodeContents(b.previousElementSibling);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          try { document.execCommand('copy'); done(); } catch (err) {}
+        }
+      });
+    })();
+  </script>
 </Base>
