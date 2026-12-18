@@ -75,9 +75,9 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <p class="lede">HFY means Humanity, F*** Yeah. It would be strange to hand stories about human brilliance to a machine, so we never do.</p>
       </div>
       <div class="cols-3">
-        <div class="card"><div class="icon-badge"><Icon name="pen" /></div><h3>Written by writers</h3><p>Every story is an original, written for Starbound by our own team of writers.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="mic" /></div><h3>Voiced by narrators</h3><p>Real performers with real range. Find a voice you love and follow their playlist.</p></div>
-        <div class="card"><div class="icon-badge"><Icon name="human" /></div><h3>Paid for by listeners</h3><p>Memberships go to the writers and narrators who make the stories you hear.</p></div>
+        <div class="card icon-card"><div class="icon-badge"><Icon name="pen" /></div><h3>Written by writers</h3><p>Every story is an original, written for Starbound by our own team of writers.</p></div>
+        <div class="card icon-card"><div class="icon-badge"><Icon name="mic" /></div><h3>Voiced by narrators</h3><p>Real performers with real range. Find a voice you love and follow their playlist.</p></div>
+        <div class="card icon-card"><div class="icon-badge"><Icon name="human" /></div><h3>Paid for by listeners</h3><p>Memberships go to the writers and narrators who make the stories you hear.</p></div>
       </div>
     </div>
   </section>
@@ -130,7 +130,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <h2>Meet the <span class="accent">narrators</span></h2>
         <p class="lede">The people you actually hear. Each one has a playlist of every story they have performed.</p>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="grid home-narrators">
         {team.narrators.filter((n) => n.playlist).slice(0, 6).map((n, i) => (
           <a class="card patch" href={n.playlist} target="_blank" rel="noopener">
             <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.name[0]}</div>
@@ -189,8 +189,8 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <div class="btn-row"><a class="btn" href="/sponsors">See our numbers</a></div>
       </div>
       <div class="cols-2">
-        <a class="card" href="/careers"><div class="icon-badge"><Icon name="pen" /></div><h3>Write or narrate for us</h3><p>Open roles for writers and narrators.</p></a>
-        <a class="card" href={site.links.shop} target="_blank" rel="noopener"><div class="icon-badge"><Icon name="bag" /></div><h3>Starbound shop</h3><p>Official merch for deathworlders.</p></a>
+        <a class="card icon-card" href="/careers"><div class="icon-badge"><Icon name="pen" /></div><h3>Write or narrate for us</h3><p>Open roles for writers and narrators.</p></a>
+        <a class="card icon-card" href={site.links.shop} target="_blank" rel="noopener"><div class="icon-badge"><Icon name="bag" /></div><h3>Starbound shop</h3><p>Official merch for deathworlders.</p></a>
       </div>
     </div>
   </section>

@@ -23,13 +23,13 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
         <h2>The voices you <span class="accent">know</span></h2>
         <p class="lede">Find a voice you love, then follow their playlist to hear every story they have performed.</p>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3 narrator-grid">
         {team.narrators.map((n, i) => (
-          <article class="card patch" style="padding:32px 26px">
-            <div class="patch-badge" style={`--c:${patchColors[i % 3]};width:140px;height:140px;font-size:3rem`}>
+          <article class="card patch patch-lg">
+            <div class="patch-badge" style={`--c:${patchColors[i % 3]}`}>
               {n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" /> : n.name[0]}
             </div>
-            <h3 style="font-size:1.5rem">{n.name}</h3>
+            <h3>{n.name}</h3>
             <span class="patch-count">Narrator</span>
             {n.line && <p>{n.line}</p>}
             {n.playlist && <div class="push"><a class="btn btn-ghost btn-sm btn-yt-icon" href={n.playlist} target="_blank" rel="noopener" aria-label={`Listen to ${n.name} on YouTube`}><Icon name="youtube" />Listen</a></div>}
@@ -49,7 +49,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
       {team.writers.length > 0 ? (
         <div class="grid grid-3">
           {team.writers.map((w) => (
-            <article class="card">
+            <article class="card icon-card">
               <div class="icon-badge"><Icon name="pen" /></div>
               <h3>{w.name}</h3>
               {w.line && <p>{w.line}</p>}
@@ -57,7 +57,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
           ))}
         </div>
       ) : (
-        <div class="card" style="max-width:720px">
+        <div class="card icon-card" style="max-width:720px">
           <div class="icon-badge"><Icon name="pen" /></div>
           <h3>Written by our own team</h3>
           <p>Starbound stories are originals, written in house by a team of fiction writers who love the genre as much as you do.</p>

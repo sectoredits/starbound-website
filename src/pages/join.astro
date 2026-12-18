@@ -54,15 +54,15 @@ import site from '../data/site.json';
         <h2>Which one is <span class="accent">for you?</span></h2>
       </div>
       <div class="table-scroll">
-        <table class="compare">
+        <table class="compare compare-plans">
           <thead><tr><th></th><th>YouTube channel membership</th><th>Patreon</th></tr></thead>
           <tbody>
-            <tr><td>Price</td><td>{m.youtube.price} a month per channel</td><td>{m.patreon.price} a month for early access to every channel</td></tr>
-            <tr><td>Early stories</td><td>From the one channel you join</td><td>From every Starbound channel</td></tr>
-            <tr><td>Where stories land first</td><td>After Patreon</td><td>Here, before anywhere else</td></tr>
-            <tr><td>Written versions</td><td>Not included</td><td>Included</td></tr>
-            <tr><td>Community</td><td>Loyalty badge, custom emoji and priority comment replies</td><td>Patreon community, with Discord roles when our server launches</td></tr>
-            <tr><td>Best if you</td><td>Follow one channel and want to stay inside YouTube</td><td>Listen across Starbound and want every story first, with extras</td></tr>
+            <tr><td>Price</td><td data-label="YouTube">{m.youtube.price} a month per channel</td><td data-label="Patreon">{m.patreon.price} a month for early access to every channel</td></tr>
+            <tr><td>Early stories</td><td data-label="YouTube">From the one channel you join</td><td data-label="Patreon">From every Starbound channel</td></tr>
+            <tr><td>Where stories land first</td><td data-label="YouTube">After Patreon</td><td data-label="Patreon">Here, before anywhere else</td></tr>
+            <tr><td>Written versions</td><td data-label="YouTube">Not included</td><td data-label="Patreon">Included</td></tr>
+            <tr><td>Community</td><td data-label="YouTube">Loyalty badge, custom emoji and priority comment replies</td><td data-label="Patreon">Patreon community, with Discord roles when our server launches</td></tr>
+            <tr><td>Best if you</td><td data-label="YouTube">Follow one channel and want to stay inside YouTube</td><td data-label="Patreon">Listen across Starbound and want every story first, with extras</td></tr>
           </tbody>
         </table>
       </div>
