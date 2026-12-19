@@ -27,7 +27,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
         {team.narrators.map((n, i) => (
           <article class="card patch patch-lg">
             <div class="patch-badge" style={`--c:${patchColors[i % 3]}`}>
-              {n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" /> : n.name[0]}
+              {n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" width="400" height="400" /> : n.name[0]}
             </div>
             <h3>{n.name}</h3>
             <span class="patch-count">Narrator</span>

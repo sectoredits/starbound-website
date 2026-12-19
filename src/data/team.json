@@ -3,7 +3,8 @@
   "narrators": [
     {
       "name": "RogueWolf",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTqtYKaOjF410xC3-y6K2s_"
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTqtYKaOjF410xC3-y6K2s_",
+      "photo": "/img/narrators/roguewolf.jpg"
     },
     {
       "name": "Larissa",
@@ -15,7 +16,8 @@
     },
     {
       "name": "Chikondi",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRWwNgDLWopcLiXnUENzj11"
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRWwNgDLWopcLiXnUENzj11",
+      "photo": "/img/narrators/chikondi.jpg"
     },
     {
       "name": "VoiceOgre",
@@ -39,11 +41,13 @@
     },
     {
       "name": "Mattlatta",
-      "playlist": "https://www.youtube.com/playlist?list=PLFU9JuFDiMpQ"
+      "playlist": "https://www.youtube.com/playlist?list=PLFU9JuFDiMpQ",
+      "photo": "/img/narrators/mattlatta.jpg"
     },
     {
       "name": "Alex Foott",
-      "playlist": "https://www.youtube.com/playlist?list=PLTUGLxmXyh2w"
+      "playlist": "https://www.youtube.com/playlist?list=PLTUGLxmXyh2w",
+      "photo": "/img/narrators/alex-foott.jpg"
     }
   ],
   "writers": [

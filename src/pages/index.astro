@@ -133,7 +133,7 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
       <div class="grid home-narrators">
         {team.narrators.filter((n) => n.playlist).slice(0, 6).map((n, i) => (
           <a class="card patch" href={n.playlist} target="_blank" rel="noopener">
-            <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.name[0]}</div>
+            <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" width="400" height="400" /> : n.name[0]}</div>
             <h3>{n.name}</h3>
             <span class="patch-count">Narrator</span>
           </a>
