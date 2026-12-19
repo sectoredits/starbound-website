@@ -9,7 +9,7 @@ Usage:  python3 scripts/narrator-photo.py <source image> <slug> [--right 0.04] [
 Writes: public/img/narrators/<slug>.jpg (400px square). Then set "photo" in src/data/team.json.
 
 --right and --down nudge the face by a fraction of the frame when the automatic centring looks off
-(negative values go left or up). Nudges in use: chikondi --right 0.05 (Ben asked for him a little further right).
+(negative values go left or up). Nudges in use: chikondi --right 0.033 (gives equal gaps either side of his head; Ben checks this).
 
 Needs: pip install mediapipe "opencv-python-headless<5" pillow numpy, the libegl1 system package, and the
 MediaPipe face model saved as /tmp/models/face_landmarker.task (or pass its path with --model):
