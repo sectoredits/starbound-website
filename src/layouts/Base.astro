@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
 import site from '../data/site.json';
 
-const { title, description = site.description, schema = [] } = Astro.props;
+const { title, description = site.description, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title ? `${title} | Starbound HFY` : 'Starbound HFY | HFY stories read by humans, not machines';
 const og = new URL('/img/og.jpg', Astro.site).href;
@@ -20,8 +20,10 @@ const org = {
   name: 'Starbound HFY',
   alternateName: ['Starbound', 'StarboundHFY'],
   url: 'https://starboundhfy.com/',
-  logo: new URL('/img/logo.png', Astro.site).href,
+  logo: { '@type': 'ImageObject', url: new URL('/img/logo.png', Astro.site).href, width: 640, height: 640 },
+  image: og,
   description: site.description,
+  slogan: site.tagline,
   email: site.emails.sponsors,
   sameAs: [site.links.youtube, site.links.youtube2, site.links.youtubeTales, site.links.spotify, site.links.applePodcasts, site.links.patreon, site.links.shop].filter(Boolean),
 };
@@ -43,7 +45,7 @@ const blocks = [org, website, ...schema];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#101428" />
@@ -52,7 +54,11 @@ const blocks = [org, website, ...schema];
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Starbound HFY: stories read by humans, not machines" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
