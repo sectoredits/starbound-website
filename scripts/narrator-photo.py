@@ -5,13 +5,17 @@ Every avatar gets the same treatment so the faces line up across the team page:
 the head is levelled (eyes horizontal), the face is centred, the eyes sit 45% down
 the frame and the face is the same size in every photo.
 
-Usage:  python3 scripts/narrator-photo.py <source image> <slug>
+Usage:  python3 scripts/narrator-photo.py <source image> <slug> [--right 0.04] [--down 0.02]
 Writes: public/img/narrators/<slug>.jpg (400px square). Then set "photo" in src/data/team.json.
 
+--right and --down nudge the face by a fraction of the frame when the automatic centring looks off
+(negative values go left or up). Nudges in use: chikondi --right 0.05 (Ben asked for him a little further right).
+
 Needs: pip install mediapipe "opencv-python-headless<5" pillow numpy, the libegl1 system package, and the
-MediaPipe face model saved as /tmp/models/face_landmarker.task (or pass its path as the third argument):
+MediaPipe face model saved as /tmp/models/face_landmarker.task (or pass its path with --model):
 https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 """
+import argparse
 import math
 import sys
 
@@ -26,8 +30,14 @@ FACE_SCALE = 1.9   # frame width as a multiple of the face size
 EYE_LINE = 0.45    # eyes sit this far down the frame
 SIZE = 400
 
-src, slug = sys.argv[1], sys.argv[2]
-model = sys.argv[3] if len(sys.argv) > 3 else '/tmp/models/face_landmarker.task'
+args = argparse.ArgumentParser()
+args.add_argument('src')
+args.add_argument('slug')
+args.add_argument('--right', type=float, default=0.0)
+args.add_argument('--down', type=float, default=0.0)
+args.add_argument('--model', default='/tmp/models/face_landmarker.task')
+args = args.parse_args()
+src, slug, model = args.src, args.slug, args.model
 
 im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
 W, H = im.size
@@ -59,7 +69,7 @@ a = math.radians(-tilt)
 ox = (cheek_r[0] + cheek_l[0]) / 2 - eye[0]
 oy = (cheek_r[1] + cheek_l[1]) / 2 - eye[1]
 cx = eye[0] + (ox * math.cos(a) - oy * math.sin(a)) * 0.5
-left, upper = cx - side / 2, eye[1] - EYE_LINE * side
+left, upper = cx - side / 2 - args.right * side, eye[1] - EYE_LINE * side - args.down * side
 if left < 0 or upper < 0 or left + side > W or upper + side > H:
     print('Warning: the crop runs past the edge of the photo; check the result or use a wider shot.')
 
