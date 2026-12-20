@@ -4,7 +4,6 @@ import Stars from '../components/Stars.astro';
 import Icon from '../components/Icon.astro';
 import team from '../data/team.json';
 import site from '../data/site.json';
-const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
 ---
 <Base title="Meet the team" description="Meet the human narrators and writers behind Starbound HFY. Real voices and real writers behind every story.">
   <section class="page-hero">
@@ -24,9 +23,9 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f'];
         <p class="lede">Find a voice you love, then follow their playlist to hear every story they have performed.</p>
       </div>
       <div class="grid grid-3 narrator-grid">
-        {team.narrators.map((n, i) => (
+        {team.narrators.map((n) => (
           <article class="card patch patch-lg">
-            <div class="patch-badge" style={`--c:${patchColors[i % 3]}`}>
+            <div class="patch-badge">
               {n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" width="400" height="400" /> : n.name[0]}
             </div>
             <h3>{n.name}</h3>

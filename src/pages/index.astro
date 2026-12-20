@@ -15,7 +15,6 @@ import { compact, networkTotals } from '../lib/format.js';
 const net = networkTotals(stats);
 const film = site.featuredFilm;
 const castList = film ? film.cast.slice(0, -1).join(', ') + ' and ' + film.cast.slice(-1) : '';
-const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72b13f'];
 ---
 <Base description="Starbound HFY is a storytelling network on YouTube. Original HFY sci-fi stories written and narrated by real people. Watch on YouTube or listen on Spotify.">
   <section class="hero">
@@ -131,9 +130,9 @@ const patchColors = ['#75bcfe', '#efefef', '#72b13f', '#75bcfe', '#efefef', '#72
         <p class="lede">The people you actually hear. Each one has a playlist of every story they have performed.</p>
       </div>
       <div class="grid home-narrators">
-        {team.narrators.filter((n) => n.playlist).slice(0, 6).map((n, i) => (
+        {team.narrators.filter((n) => n.playlist).slice(0, 6).map((n) => (
           <a class="card patch" href={n.playlist} target="_blank" rel="noopener">
-            <div class="patch-badge" style={`--c:${patchColors[i % patchColors.length]}`}>{n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" width="400" height="400" /> : n.name[0]}</div>
+            <div class="patch-badge">{n.photo ? <img src={n.photo} alt={`${n.name}, Starbound narrator`} loading="lazy" width="400" height="400" /> : n.name[0]}</div>
             <h3>{n.name}</h3>
             <span class="patch-count">Narrator</span>
           </a>
