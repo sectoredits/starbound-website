@@ -59,21 +59,28 @@ eye = ((eye_r[0] + eye_l[0]) / 2, (eye_r[1] + eye_l[1]) / 2)
 side = FACE_SCALE * math.sqrt(dist(top, chin) * dist(cheek_r, cheek_l))
 tilt = math.degrees(math.atan2(eye_l[1] - eye_r[1], eye_l[0] - eye_r[0]))
 
-# Level the head by rotating about the point between the eyes.
-matrix = cv2.getRotationMatrix2D(eye, tilt, 1.0)
-arr = np.array(im)
-im = Image.fromarray(cv2.warpAffine(arr, matrix, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101))
-
 # Centre halfway between the middle of the face outline and the eyes, which suits turned heads.
 a = math.radians(-tilt)
 ox = (cheek_r[0] + cheek_l[0]) / 2 - eye[0]
 oy = (cheek_r[1] + cheek_l[1]) / 2 - eye[1]
 cx = eye[0] + (ox * math.cos(a) - oy * math.sin(a)) * 0.5
 left, upper = cx - side / 2 - args.right * side, eye[1] - EYE_LINE * side - args.down * side
-if left < 0 or upper < 0 or left + side > W or upper + side > H:
-    print('Warning: the crop runs past the edge of the photo; check the result or use a wider shot.')
+
+# One transform levels the head (rotating about the point between the eyes) and cuts out the square.
+# Anything past the edge of the photo is filled by stretching the edge pixels outwards, so a tight source still works.
+matrix = cv2.getRotationMatrix2D(eye, tilt, 1.0)
+matrix[0, 2] -= left
+matrix[1, 2] -= upper
+px = round(side)
+square = cv2.warpAffine(np.array(im), matrix, (px, px), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+inside = cv2.warpAffine(np.full((H, W), 255, np.uint8), matrix, (px, px), flags=cv2.INTER_NEAREST, borderValue=0)
+yy, xx = np.ogrid[:px, :px]
+circle = (xx - px / 2) ** 2 + (yy - px / 2) ** 2 <= (px / 2) ** 2
+mirrored = float(((inside == 0) & circle).sum()) / float(circle.sum())
+if mirrored > 0:
+    print(f'Note: {mirrored:.1%} of the circle is past the edge of the photo and was filled by stretching the edge. Check the result.')
 
 out = f'public/img/narrators/{slug}.jpg'
-crop = im.crop((round(left), round(upper), round(left + side), round(upper + side))).resize((SIZE, SIZE), Image.LANCZOS)
+crop = Image.fromarray(square).resize((SIZE, SIZE), Image.LANCZOS)
 crop.save(out, quality=84, optimize=True, progressive=True)
 print(f'{out}: crop {round(side)}px at ({round(left)}, {round(upper)}), head levelled by {round(tilt, 1)} degrees')

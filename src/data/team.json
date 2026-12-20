@@ -8,7 +8,8 @@
     },
     {
       "name": "Larissa",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTDBtZfAal1vNgHchNeK97D"
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTDBtZfAal1vNgHchNeK97D",
+      "photo": "/img/narrators/larissa.jpg"
     },
     {
       "name": "General G",
@@ -21,11 +22,13 @@
     },
     {
       "name": "VoiceOgre",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRMEnOexZlxbx1mmqwpAnCp"
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VRMEnOexZlxbx1mmqwpAnCp",
+      "photo": "/img/narrators/voiceogre.jpg"
     },
     {
       "name": "Duck",
-      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTryv2L_J-gje0vrsKl3TgH"
+      "playlist": "https://www.youtube.com/playlist?list=PLgwu8kmth1VTryv2L_J-gje0vrsKl3TgH",
+      "photo": "/img/narrators/duck.jpg"
     },
     {
       "name": "Dan Bound",
