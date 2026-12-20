@@ -19,6 +19,8 @@ Almost every change is a JSON edit in `src/data/`:
 
 Pages are in `src/pages/`, shared pieces in `src/components/`, all styling in `src/styles/global.css`.
 
+Short link for sharing: `starboundhfy.com/updates` forwards to the newsletter sign-up page (`redirects` in `astro.config.mjs`).
+
 ## House rules
 - Brand spelling is "Starbound". Tagline: "Stories read by humans, not machines."
 - No em dashes in copy.
