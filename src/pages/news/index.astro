@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stars from '../../components/Stars.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import site from '../../data/site.json';
+import { articles, hasNews, formatDate } from '../../lib/news.js';
+const first = (site.news?.delayHours ?? 0) > 0;
+const schema = hasNews ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': 'https://starboundhfy.com/news/#blog',
+  name: 'Starbound HFY news',
+  url: 'https://starboundhfy.com/news/',
+  publisher: { '@id': 'https://starboundhfy.com/#org' },
+  blogPost: articles.slice(0, 20).map((a) => ({
+    '@type': 'BlogPosting',
+    headline: a.title,
+    url: `https://starboundhfy.com/news/${a.slug}/`,
+    datePublished: a.date,
+    ...(a.tags?.length ? { keywords: a.tags.join(', ') } : {}),
+  })),
+}] : [];
+---
+<Base title="News" description="News from Starbound HFY: new stories and series, behind the scenes updates, and what the crew is working on next." schema={schema} noindex={!hasNews}>
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <span class="eyebrow">News</span>
+      <h1>Starbound <span class="accent">news.</span></h1>
+      <p class="lede">New stories, new projects and what the crew is working on next.{first && ' Subscribers get every update by email first.'}</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      {hasNews ? (
+        <div class="grid grid-3 news-grid">
+          {articles.map((a) => (
+            <a class="card news-card" href={`/news/${a.slug}/`}>
+              {a.cover && <div class="thumb"><img src={a.cover} alt={a.coverAlt || ''} loading="lazy" /></div>}
+              <div class="body">
+                <span class="news-date"><time datetime={a.date}>{formatDate(a.date)}</time>{a.tags?.[0] && ` · ${a.tags[0]}`}</span>
+                <h3>{a.title}</h3>
+                <p>{a.description}</p>
+                <span class="news-more push">Read update</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="card" style="max-width:720px">
+          <h3>The first update is on its way</h3>
+          <p>Our updates go to email subscribers first and land here afterwards. Sign up below and you will not miss one.</p>
+        </div>
+      )}
+    </div>
+  </section>
+  <Newsletter compact />
+</Base>

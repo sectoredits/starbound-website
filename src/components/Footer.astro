@@ -1,6 +1,7 @@
 ---
 import site from '../data/site.json';
 import Platforms from './Platforms.astro';
+import { hasNews } from '../lib/news.js';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -26,6 +27,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/channels">Channels</a></li>
           <li><a href="/team">Team</a></li>
+          {hasNews && <li><a href="/news/">News</a></li>}
           <li><a href="/join">Become a member</a></li>
           <li><a href={site.links.patreon} target="_blank" rel="noopener">Patreon</a></li>
           <li><a href={site.links.shop} target="_blank" rel="noopener">Shop</a></li>

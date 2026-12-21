@@ -35,6 +35,11 @@
       "Subscriber-only discounts for the Starbound shop"
     ]
   },
+  "news": {
+    "_readme": "News articles live in src/data/news/ and are written by Claude from sent Kit emails (steps in CLAUDE.md, 'News articles from Kit emails'). delayHours: how long after an email is sent before its article goes up. skip: Kit email ids that must never become articles (test sends, or articles Ben had removed).",
+    "delayHours": 24,
+    "skip": [27718880, 27718302]
+  },
   "featuredFilm": {
     "title": "The Catalyst",
     "videoId": "PIOVrSMFlyw",
