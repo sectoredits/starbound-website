@@ -319,7 +319,7 @@ details.faq p { padding: 0 22px 22px; color: var(--muted); max-width: 70ch; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 36px; }
 .footer-grid h4 { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); margin-bottom: 14px; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-.footer-grid a { color: var(--white); text-decoration: none; font-weight: 500; }
+.footer-grid a { color: var(--white); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; } /* the email address wraps instead of poking past the page edge on tablets */
 .footer-grid a:hover { color: var(--sky); }
 .footer-base { margin-top: 44px; padding-top: 22px; border-top: 2px solid var(--line); color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
@@ -379,6 +379,7 @@ details.faq p { padding: 0 22px 22px; color: var(--muted); max-width: 70ch; }
   /* Series covers: two across, with a wide card when one is left over */
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .series-card { padding: 0; }
+  .news-card { padding: 0; }
   .series-card .body { padding: 12px 14px 14px; }
   .series-card h3 { font-size: 0.9rem; }
   .series-card .muted { font-size: 0.85rem; }
