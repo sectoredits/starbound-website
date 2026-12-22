@@ -321,9 +321,10 @@ details.faq p { padding: 0 22px 22px; color: var(--muted); max-width: 70ch; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .footer-grid a { color: var(--white); text-decoration: none; font-weight: 500; }
 /* The email address is longer than its column on tablets and used to poke past the page edge.
-   Footer.astro puts a break point (wbr) after the @ so it can wrap there. Above 1040px the break
-   point is switched off, so wider screens look exactly as before. (nowrap does not stop a wbr.) */
-@media (min-width: 1041px) { .footer-grid a[href^="mailto:"] wbr { display: none; } }
+   Footer.astro puts a break point (wbr) after the @ so it can wrap there. From 1101px, where the
+   full desktop menu shows, the break point is switched off, so desktop looks exactly as before.
+   (The address only fits on one line from about 1060px; nowrap does not stop a wbr.) */
+@media (min-width: 1101px) { .footer-grid a[href^="mailto:"] wbr { display: none; } }
 .footer-grid a:hover { color: var(--sky); }
 .footer-base { margin-top: 44px; padding-top: 22px; border-top: 2px solid var(--line); color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
