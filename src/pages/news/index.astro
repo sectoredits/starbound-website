@@ -5,6 +5,10 @@ import Newsletter from '../../components/Newsletter.astro';
 import site from '../../data/site.json';
 import { articles, hasNews, formatDate } from '../../lib/news.js';
 const first = (site.news?.delayHours ?? 0) > 0;
+// Covers are often YouTube thumbnails. Where a video has no full-size one, YouTube answers with a
+// tiny grey placeholder, so swap to the size that always exists. A cover that fails to load is
+// removed and the card shows its plain blue panel.
+const coverOnload = "if(this.naturalWidth<=120&&this.src.indexOf('maxresdefault')>-1){this.src=this.src.replace('maxresdefault','hqdefault')}";
 const schema = hasNews ? [{
   '@context': 'https://schema.org',
   '@type': 'Blog',
@@ -36,7 +40,7 @@ const schema = hasNews ? [{
         <div class="grid grid-3 news-grid">
           {articles.map((a) => (
             <a class="card news-card" href={`/news/${a.slug}/`}>
-              {a.cover && <div class="thumb"><img src={a.cover} alt={a.coverAlt || ''} loading="lazy" /></div>}
+              {a.cover && <div class="thumb"><img src={a.cover} alt={a.coverAlt || ''} loading="lazy" onload={coverOnload} onerror="this.remove()" /></div>}
               <div class="body">
                 <span class="news-date"><time datetime={a.date}>{formatDate(a.date)}</time>{a.tags?.[0] && ` · ${a.tags[0]}`}</span>
                 <h3>{a.title}</h3>
