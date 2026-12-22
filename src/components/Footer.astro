@@ -3,6 +3,8 @@ import site from '../data/site.json';
 import Platforms from './Platforms.astro';
 import { hasNews } from '../lib/news.js';
 const year = new Date().getFullYear();
+// Split so the address can wrap after the @ where the column is narrow.
+const [emailName, emailDomain] = site.emails.sponsors.split('@');
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -41,7 +43,7 @@ const year = new Date().getFullYear();
           <li><a href="/careers">Careers</a></li>
           <li><a href={site.links.submitStory} target="_blank" rel="noopener">Submit a story</a></li>
           <li><a href="/faq">FAQ</a></li>
-          <li><a href={`mailto:${site.emails.sponsors}`}>{site.emails.sponsors}</a></li>
+          <li><a href={`mailto:${site.emails.sponsors}`}>{emailName}@<wbr />{emailDomain}</a></li>
         </ul>
       </div>
     </div>
