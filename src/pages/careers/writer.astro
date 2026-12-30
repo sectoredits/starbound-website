@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import jobs from '../../data/jobs.json';
+import stats from '../../data/stats.json';
+
+// Kept as a plain job posting on purpose: perks first, starting rate further down.
+const role = jobs.roles.find((r) => r.slug === 'writer');
+// Average monthly views across all channels, rounded down to one decimal (stats.json covers 90 days).
+const monthly = Object.values(stats.channels).reduce((sum, c) => sum + c.periodViews, 0) / 3;
+const views = `${Math.floor(monthly / 1e5) / 10} million`;
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://starboundhfy.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://starboundhfy.com/careers/' },
+    { '@type': 'ListItem', position: 3, name: role.title, item: `https://starboundhfy.com${role.page}` },
+  ],
+}];
+---
+<Base title={`${role.title} (${role.location})`} description="Write original HFY stories for Starbound. Full credit, a big audience, human narrators and a creative team. Remote, all experience levels, no AI." schema={schema} noindex={!role.open}>
+  <section class="page-hero article-hero">
+    <div class="wrap stack article-wrap">
+      <a class="eyebrow" href="/careers/">Careers</a>
+      <h1>{role.title}</h1>
+      <div class="job-meta">
+        <span class="pill pill-plain">{role.type}</span><span class="pill pill-plain">{role.location}</span><span class="pill pill-plain">{role.output}</span><span class="pill pill-plain">Open call</span>
+      </div>
+      {role.open
+        ? <div><a class="btn" href={role.applyUrl} target="_blank" rel="noopener">Apply for this role</a></div>
+        : <p>This role is closed right now. <a href="/careers/">See open roles</a></p>}
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap article-wrap prose job-post">
+      <h2>About the role</h2>
+      <p>Starbound is a storytelling network on YouTube, and we are looking for writers to create original HFY stories for our narrators to perform.</p>
+      <p>Are you already writing HFY in your spare time and posting it on Reddit or elsewhere for free? This is your chance to get paid for it, get your name out there and build an audience of your own. You do not need much experience. If you can tell a great story, we want to read it.</p>
+
+      <h2>Why write for us</h2>
+      <ul>
+        <li><strong>A big audience.</strong> Our channels get more than {views} views a month.</li>
+        <li><strong>Full credit.</strong> Your name goes on every story of yours we publish, so listeners get to know you.</li>
+        <li><strong>Your story, performed.</strong> A human narrator brings your words to life.</li>
+        <li><strong>A creative team.</strong> You will work with writers and narrators who love sci-fi as much as you do.</li>
+        <li><strong>Real feedback.</strong> You get notes on your work that help you grow as a writer.</li>
+        <li><strong>Paid, regular work.</strong> You are paid per story and can work from anywhere.</li>
+      </ul>
+
+      <h2>What you will do</h2>
+      <ul>
+        <li>Write one original HFY story a week, around {role.words} words</li>
+        <li>Write for the ear, because every story is read aloud</li>
+        <li>Open strong, build to a payoff and give the story a proper ending</li>
+        <li>Take notes from the team and make edits</li>
+      </ul>
+
+      <h2>What we are looking for</h2>
+      <ul>
+        <li>A love of HFY and a feel for why it works</li>
+        <li>At least one piece of your own fiction to show us. Reddit posts count</li>
+        <li>Someone reliable who can deliver a story every week</li>
+      </ul>
+
+      <h2>No AI</h2>
+      <p><strong>Every story must be entirely your own work.</strong> That covers your ideas, outline, draft and edits, so no ChatGPT, no Claude and no AI tools rewriting or polishing your sentences. We check for AI writing, and we do not accept stories made with it.</p>
+
+      <h2>Pay</h2>
+      <p>The <strong>starting rate is {role.pay} USD per story</strong>. That is where you begin, and it may increase in the future. As Starbound grows, there is always room for more work and new opportunities.</p>
+
+      <h2>Refer a writer</h2>
+      <p>Know someone who would be a good fit? If we take them on and they pass probation, you get a {role.referral} referral bonus. Just ask them to put your name on their application.</p>
+
+      <h2>How to apply</h2>
+      <p>Fill in our application form. Have a link to your writing ready, and answer in your own words. There is no deadline, so apply whenever you like.</p>
+      {role.open && <a class="btn" href={role.applyUrl} target="_blank" rel="noopener">Apply for this role</a>}
+    </div>
+  </section>
+</Base>

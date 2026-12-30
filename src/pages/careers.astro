@@ -25,7 +25,7 @@ const mailFor = (r) => `mailto:${site.emails.careers}?subject=${encodeURICompone
       <div class="stack-lg">
         {roles.map((r) => r.page ? (
           <article class="card job" id={r.slug} style="padding:clamp(24px,4vw,38px)">
-            <div class="job-meta"><span class="pill pill-plain">{r.type}</span><span class="pill pill-plain">{r.location}</span><span class="pill pill-plain">{r.pay}</span><span class="pill pill-plain">{r.output}</span></div>
+            <div class="job-meta"><span class="pill pill-plain">{r.type}</span><span class="pill pill-plain">{r.location}</span><span class="pill pill-plain">{r.output}</span></div>
             <h3 style="font-size:1.6rem;text-transform:uppercase">{r.title}</h3>
             <p style="font-size:1.06rem;max-width:68ch">{r.summary}</p>
             <div><a class="btn" href={r.page}>See the full role</a></div>

@@ -10,5 +10,6 @@ export default defineConfig({
   integrations: [sitemap({ filter: (page) => !page.includes('/404') && (hasNews || !page.includes('/news/')), serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }) })],
   build: { format: 'directory' },
   // Short links for sharing. /updates is the one to post when asking people to sign up for mission updates.
-  redirects: { '/updates': '/newsletter/' },
+  // /careers/beginner-writer was the writer job page for a few hours on 30 Dec 2026.
+  redirects: { '/updates': '/newsletter/', '/careers/beginner-writer': '/careers/writer/' },
 });
