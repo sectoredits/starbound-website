@@ -13,7 +13,7 @@ Almost every change is a JSON edit in `src/data/`:
 - `channels.json`: channel names, blurbs, join links and the badge on each card (`badge` text, `badgeStyle` of `live` or `new`).
 - `team.json`: narrators (name, playlist, optional `photo` and `line`) and writers. A narrator `photo` is a 400px square JPG in `public/img/narrators/`, made with `python3 scripts/narrator-photo.py <source image> <slug>` so every face is centred, level and the same size (it shows in a circle); narrators without one show their initial. Narrators are ordered most popular first, by views on their playlist. The home page shows the first six.
 - `series.json`: original series cards. Each `cover` is a square image in `public/img/series/`.
-- `jobs.json`: careers page roles. Set `open` to false to hide a role.
+- `jobs.json`: careers page roles. Set `open` to false to hide a role. A role with a `page` shows as a short card linking to its own page (the beginner writer role is `src/pages/careers/beginner-writer.astro`; its Apply buttons use `applyUrl`, and the $70 and $100 figures are in `pay` and `referral`, with "$70" also typed in the page's fact box).
 - `membership.json`: join page copy, perks and prices.
 - `faq.json`: FAQ groups and answers.
 

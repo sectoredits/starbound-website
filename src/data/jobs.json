@@ -1,24 +1,18 @@
 {
-  "_readme": "Open roles shown on /careers. Set open to false to hide a role without deleting it. If applyUrl is set the Apply button opens that form, otherwise it opens an email.",
+  "_readme": "Open roles shown on /careers. Set open to false to hide a role without deleting it. If applyUrl is set the Apply button opens that form, otherwise it opens an email. A role with a page (its own address, such as /careers/beginner-writer/) shows as a short card that links there; the rate, words, referral bonus and Apply link on that page come from this file, the rest of its copy is in src/pages/careers/beginner-writer.astro.",
   "roles": [
     {
-      "slug": "story-writer",
-      "title": "HFY Story Writer",
+      "slug": "beginner-writer",
+      "title": "Beginner HFY Story Writer",
       "type": "Freelance",
       "location": "Remote",
       "open": true,
-      "summary": "Write original HFY sci-fi stories for our narrators to perform.",
-      "about": "Every Starbound story starts with a writer. You pitch ideas, write complete standalone stories built to be heard out loud, and work with our editors to get them ready for the booth.",
-      "youWill": [
-        "Pitch and write original HFY stories to an agreed brief and length",
-        "Write for the ear: clear scenes, strong dialogue and an ending that lands",
-        "Take editorial notes and turn revisions around on schedule"
-      ],
-      "youHave": [
-        "A feel for HFY and what its audience loves",
-        "Fiction samples you can share"
-      ],
-      "apply": "Fill in our writer application form.",
+      "page": "/careers/beginner-writer/",
+      "summary": "Already writing HFY in your spare time? Get paid for it, get credited for it, and hear it performed by a real narrator. No AI, just your own words.",
+      "pay": "$70 per story",
+      "output": "1 story a week",
+      "words": "7,000",
+      "referral": "$100",
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfefWyLXeKTvoiIIcfL1ogUcDHeN4nOtOnBcWQsfC4oyST3AQ/viewform"
     },
     {

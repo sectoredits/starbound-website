@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stars from '../../components/Stars.astro';
+import jobs from '../../data/jobs.json';
+import stats from '../../data/stats.json';
+
+const role = jobs.roles.find((r) => r.slug === 'beginner-writer');
+// Average monthly views across all channels, rounded down to one decimal (stats.json covers 90 days).
+const monthly = Object.values(stats.channels).reduce((sum, c) => sum + c.periodViews, 0) / 3;
+const views = `${Math.floor(monthly / 1e5) / 10} million`;
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://starboundhfy.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://starboundhfy.com/careers/' },
+    { '@type': 'ListItem', position: 3, name: role.title, item: `https://starboundhfy.com${role.page}` },
+  ],
+}];
+---
+<Base title={`${role.title} (${role.location})`} description={`Get paid to write HFY. ${role.pay}, ${role.output}, full credit and a real audience. Remote, beginners welcome, no AI writing.`} schema={schema} noindex={!role.open}>
+  <section class="page-hero">
+    <Stars density="light" />
+    <div class="wrap stack">
+      <a class="eyebrow" href="/careers/" style="text-decoration:none">Careers</a>
+      <h1>Get paid to <span class="accent">write HFY.</span></h1>
+      <p class="lede">We are looking for beginner writers who want a foot in the door. Write one story a week, get paid for every one, and hear a real narrator bring it to life with your name on it.</p>
+      {role.open ? (
+        <div class="btn-row">
+          <a class="btn" href={role.applyUrl} target="_blank" rel="noopener">Apply now</a>
+          <a class="btn btn-ghost" href="#role">Read the role</a>
+        </div>
+      ) : <p class="callout">This role is closed right now. <a href="/careers/">See open roles</a></p>}
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap cols-3 kpi-grid job-facts">
+      <div class="kpi kpi-hero"><span class="num">$70</span><span class="num-label">per story (USD)</span></div>
+      <div class="kpi"><span class="num">1</span><span class="num-label">story a week, about {role.words} words</span></div>
+      <div class="kpi"><span class="num">0</span><span class="num-label">AI. Every word is yours</span></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="stack" style="gap:20px">
+        <span class="eyebrow">Sound like you?</span>
+        <h2>Already writing HFY <span class="accent">for free?</span></h2>
+        <p class="lede">Maybe you post stories on Reddit or Royal Road in your spare time. Maybe you have a folder of them nobody has read yet.</p>
+        <p class="lede">This is your chance to get paid for it, get real feedback, and build a loyal audience that knows your name.</p>
+      </div>
+      <div class="card">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li><span><b>Paid for every story.</b> {role.pay}, every week you write.</span></li>
+          <li><span><b>Your name on it.</b> You are credited as the writer on every story of yours we publish.</span></li>
+          <li><span><b>A real audience.</b> Our channels get more than {views} views a month.</span></li>
+          <li><span><b>Your words, performed.</b> A human narrator voices your story.</span></li>
+          <li><span><b>Feedback that helps.</b> Notes from an experienced HFY team, so each story beats the last.</span></li>
+          <li><span><b>A creative team.</b> Work alongside writers and narrators who love sci-fi as much as you do.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="card plan-featured job-no-ai">
+        <span class="eyebrow">The one hard rule</span>
+        <h2>No AI. <span class="accent">None.</span></h2>
+        <p class="lede">Your ideas, your outline, your draft and your edits all have to be your own work. That means no ChatGPT, no Claude, and no AI tool rewriting or polishing your sentences. We check for AI writing, and we do not accept stories made with it.</p>
+        <p class="lede">We would much rather read a rough story with a real voice than a smooth one without.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="role">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The role</span>
+        <h2>What the job <span class="accent">looks like</span></h2>
+      </div>
+      <div class="cols-2">
+        <div class="card">
+          <h3>What you will do</h3>
+          <ul class="ticks">
+            <li>Write one original HFY story a week, around {role.words} words</li>
+            <li>Write for the ear, because every story is read aloud</li>
+            <li>Open strong, build to a payoff and finish the story properly</li>
+            <li>Take notes from the team and turn edits around</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What we look for</h3>
+          <ul class="ticks">
+            <li>A real love of HFY and a feel for why it works</li>
+            <li>At least one piece of your own fiction to show us</li>
+            <li>The reliability to deliver a story every week</li>
+            <li>No professional experience needed. Reddit posts count</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cols-2">
+      <div class="stack" style="gap:18px">
+        <span class="eyebrow">About the pay</span>
+        <h2>A beginner rate, <span class="accent">up front</span></h2>
+        <p class="lede">{role.pay} is a beginner rate, and we would rather say so now than waste your time. It is made for people starting a writing career, not for established professionals.</p>
+        <p class="lede">What comes with it is regular paid work, published credits, and an audience that would take years to build alone.</p>
+      </div>
+      <div class="card plan-featured job-referral">
+        <span class="eyebrow">Know a writer?</span>
+        <p class="num">{role.referral}</p>
+        <h3>Referral bonus</h3>
+        <p>Send a writer our way. If we take them on and they pass probation, you get {role.referral}. Just make sure they put your name on their application.</p>
+      </div>
+    </div>
+  </section>
+
+  {role.open && (
+    <section class="contact-band">
+      <div class="wrap stack" style="gap:22px;align-items:center">
+        <h2>Start your <span class="accent" style="color:var(--white)">first story</span></h2>
+        <p class="lede">This is an open call with no deadline. Have a link to your writing ready and apply whenever you like.</p>
+        <a class="btn btn-white" href={role.applyUrl} target="_blank" rel="noopener">Apply now</a>
+      </div>
+    </section>
+  )}
+</Base>
