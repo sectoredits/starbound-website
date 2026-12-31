@@ -306,6 +306,11 @@ details.faq p { padding: 0 22px 22px; color: var(--muted); max-width: 70ch; }
 .prose li + li { margin-top: 0.45em; }
 .prose li::marker { color: var(--sky); }
 .prose img { height: auto; border-radius: 16px; border: 2px solid var(--line); }
+.prose .video-thumb { display: block; margin-top: 2.2em; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: linear-gradient(135deg, var(--space-3), var(--sea)); transition: border-color 0.15s; }
+.prose .video-thumb:hover, .prose .video-thumb:focus-visible { border-color: var(--sky); }
+.prose .video-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0; border-radius: 0; }
+.prose h2 + .video-thumb { margin-top: 1.2em; }
+.prose .video-thumb + h2, .prose .video-thumb + h3 { margin-top: 0.9em; }
 .prose figure { margin-inline: 0; }
 .prose figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 .prose blockquote { margin-inline: 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--sky); color: var(--muted); }

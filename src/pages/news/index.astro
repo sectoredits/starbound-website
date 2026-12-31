@@ -3,12 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Stars from '../../components/Stars.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import site from '../../data/site.json';
-import { articles, hasNews, formatDate } from '../../lib/news.js';
+import { articles, hasNews, formatDate, coverOnload } from '../../lib/news.js';
 const first = (site.news?.delayHours ?? 0) > 0;
-// Covers are often YouTube thumbnails. Where a video has no full-size one, YouTube answers with a
-// tiny grey placeholder, so swap to the size that always exists. A cover that fails to load is
-// removed and the card shows its plain blue panel.
-const coverOnload = "if(this.naturalWidth<=120&&this.src.indexOf('maxresdefault')>-1){this.src=this.src.replace('maxresdefault','hqdefault')}";
+// A cover that fails to load is removed and the card shows its plain blue panel.
 const schema = hasNews ? [{
   '@context': 'https://schema.org',
   '@type': 'Blog',

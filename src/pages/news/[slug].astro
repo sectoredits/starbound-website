@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Stars from '../../components/Stars.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { articles, formatDate } from '../../lib/news.js';
+import { articles, formatDate, withThumbnails } from '../../lib/news.js';
 
 export function getStaticPaths() {
   return articles.map((article, i) => ({
@@ -51,7 +51,7 @@ const schema = [{
     </section>
     <section style="padding-top:0">
       <div class="wrap article-wrap">
-        <div class="prose" set:html={article.html} />
+        <div class="prose" set:html={withThumbnails(article.html)} />
         {(newer || older) && (
           <nav class="article-nav" aria-label="More news">
             {older ? <a href={`/news/${older.slug}/`}><span>Previous update</span>{older.title}</a> : <span />}

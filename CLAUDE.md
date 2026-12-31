@@ -58,6 +58,7 @@ Ben writes the newsletter in Kit. Each sent email becomes a news article at `/ne
    - `slug`: short, lower case, hyphens, the main words of the title. Never change a slug after publishing.
    - Open with a paragraph that sums up the news. Use `<h2>` subheadings for separate items. Do not repeat the title as a heading.
    - Link what is mentioned: the story or playlist on YouTube, and site pages where they fit (`/channels/`, `/team/`, `/join/`, `/newsletter/`, `/sponsors/`, `/careers/`). External links get `target="_blank" rel="noopener"`.
+   - Every video featured in the email gets its own heading that is nothing but a link to the video: `<h3><a href="https://www.youtube.com/watch?v=ID" target="_blank" rel="noopener">Title</a></h3>`. The site then puts the video's clickable thumbnail above that heading by itself, the same layout as the email (`withThumbnails` in `src/lib/news.js`). Do not add those thumbnails to `html` yourself, or they show twice. After the build, check that the page in `dist/news/<slug>/` has one `video-thumb` per video.
    - `tags`: one to three from this list, first one the main topic: New stories, Series, Films, Behind the scenes, Announcements, Narrators and writers, Community, Shop. Add a new tag only when none fits.
    - Every image needs real `alt` text.
 6. Save `src/data/news/<yyyy-mm-dd>-<slug>.json` (date the email was sent):
